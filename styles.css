@@ -1,4 +1,3 @@
-
 html {
     scroll-behavior: smooth;
 }
@@ -41,7 +40,7 @@ header {
     margin-bottom: 0.5rem;
 }
 
-.nav-bar a{
+.nav-bar a {
     color: black;
     font-weight: 600;
 }
@@ -60,7 +59,9 @@ header {
     color: var(--accent-color);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-weight: 600;
     margin-top: 2rem;
     color: #111;
@@ -408,10 +409,10 @@ section,
     .sidebar-toc {
         display: block;
         position: fixed;
-        top: 2.5rem;
+        top: 6.95rem;
         right: calc(50% + 412px);
         width: 205px;
-        max-height: calc(100vh - 5rem);
+        max-height: calc(100vh - 4rem);
         overflow-y: auto;
         scrollbar-width: thin;
     }
@@ -424,9 +425,10 @@ section,
     .sidebar-toc .toc-title {
         font-size: 0.95rem;
         font-weight: 700;
+        line-height: 1.5rem;
         color: #111;
-        margin-bottom: 0.6rem;
-        padding-bottom: 0.4rem;
+        margin-bottom: 0.75rem;
+        padding-bottom: 0.5rem;
         border-bottom: 2px solid var(--border-color);
     }
 
@@ -454,12 +456,12 @@ section,
         margin-top: 0.45rem;
     }
 
-    .sidebar-toc .toc-list > li:first-child .toc-section-link {
+    .sidebar-toc .toc-list>li:first-child .toc-section-link {
         margin-top: 0;
     }
 
     .sidebar-toc .toc-sublist {
-        padding-left: 0.75rem;
+        padding-left: 0;
         margin-top: 0.1rem;
     }
 

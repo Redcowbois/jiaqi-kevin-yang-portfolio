@@ -36,7 +36,9 @@
         }
     }
 
+    const headerEl = document.querySelector('header');
     const sidebarToc = document.querySelector('.sidebar-toc');
+    const tocTitleEl = document.querySelector('.sidebar-toc .toc-title');
     const tocLinks = Array.from(document.querySelectorAll('.sidebar-toc .toc-link'));
     const targets = tocLinks
         .map(function (link) {
@@ -92,6 +94,11 @@
     function updateOnScroll() {
         ticking = false;
 
+        if (sidebarToc && headerEl && tocTitleEl) {
+            const alignedTop = headerEl.getBoundingClientRect().bottom - tocTitleEl.offsetHeight;
+            sidebarToc.style.top = Math.max(32, alignedTop) + 'px';
+        }
+
         if (backToTopBtn) {
             backToTopBtn.classList.toggle('visible', window.scrollY > 350);
         }
@@ -117,7 +124,7 @@
         if (scrollBottom >= docHeight - 10) {
             activeId = targets[targets.length - 1].id;
         } else {
-            const offset = Math.min(window.innerHeight * 0.25, 180);
+            const offset = Math.min(window.innerHeight * 0.38, 360);
             for (let i = 0; i < targets.length; i++) {
                 if (targets[i].el.getBoundingClientRect().top <= offset) {
                     activeId = targets[i].id;
