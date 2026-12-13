@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <title>Jiaqi Kevin Yang - Portfolio</title>
-    
-    <script defer src="https://inf.jiaqi-kevin-yang.dev/app.js" data-website-id="5df426c7-1108-4dc8-b166-95f231de6f7d"></script>
+
+    <script defer src="https://inf.jiaqi-kevin-yang.dev/app.js"
+        data-website-id="5df426c7-1108-4dc8-b166-95f231de6f7d"></script>
     <script defer src="script.js"></script>
 </head>
+
 <body>
 
     <header>
@@ -18,173 +21,275 @@
                 <a href="#about" data-umami-event="Nav: About">About</a>
                 <a href="#projects" data-umami-event="Nav: Projects">Projects</a>
                 <a href="#education" data-umami-event="Nav: Education">Education</a>
-                <a href="Jiaqi_Yang_Resume.pdf" target="_blank" class="btn" data-umami-event="Click: Resume">View Resume</a>
+                <a href="Jiaqi_Yang_Resume.pdf" target="_blank" class="btn" data-umami-event="Click: Resume">View
+                    Resume</a>
             </nav>
         </div>
         <div class="contact-links">
-            <a href="mailto:jiaqi.kevin.yang@outlook.com">jiaqi.kevin.yang@outlook.com</a>•
-            <a href="tel:+15145684803">+1 (514) 568-4803</a>•
-            <a href="https://github.com/Redcowbois" target="_blank">GitHub</a>•
-            <a href="https://www.linkedin.com/in/jiaqi-kevin-yang/" target="_blank">LinkedIn</a>
+            <a href="mailto:jiaqi.kevin.yang@outlook.com" data-umami-event="Contact: Email"
+                data-umami-event-location="header">jiaqi.kevin.yang@outlook.com</a>•
+            <a href="tel:+15145684803" data-umami-event="Contact: Phone" data-umami-event-location="header">+1 (514)
+                568-4803</a>•
+            <a href="https://github.com/Redcowbois" target="_blank" data-umami-event="Contact: GitHub"
+                data-umami-event-location="header">GitHub</a>•
+            <a href="https://www.linkedin.com/in/jiaqi-kevin-yang/" target="_blank" data-umami-event="Contact: LinkedIn"
+                data-umami-event-location="header">LinkedIn</a>
         </div>
     </header>
+
+    <aside class="sidebar-toc" aria-label="Page contents">
+        <nav class="toc-nav">
+            <div class="toc-title">Contents</div>
+            <ul class="toc-list">
+                <li><a href="#about" class="toc-link toc-section-link">About</a></li>
+                <li>
+                    <a href="#projects" class="toc-link toc-section-link">Projects</a>
+                    <ul class="toc-sublist">
+                        <li><a href="#proxy-infrastructure" class="toc-link">Proxy Infrastructure</a></li>
+                        <li><a href="#c-compiler" class="toc-link">C Compiler</a></li>
+                        <li><a href="#npc-behavior-language" class="toc-link">Custom NPC Behavior Language</a></li>
+                        <li><a href="#game-playing-ai" class="toc-link">Game Playing AI</a></li>
+                        <li><a href="#smart-dumbbell" class="toc-link">Smart Dumbbell</a></li>
+                        <li><a href="#distributed-middleware" class="toc-link">Middleware Server</a></li>
+                        <li><a href="#ai-study-assistant" class="toc-link">AI Study Assistant</a></li>
+                        <li><a href="#starlit-overwatch" class="toc-link">Starlit Overwatch</a></li>
+                        <li><a href="#software-testing" class="toc-link">Software Testing Project</a></li>
+                        <li><a href="#os-shell" class="toc-link">Operating System Shell</a></li>
+                    </ul>
+                </li>
+                <li><a href="#education" class="toc-link toc-section-link">Education</a></li>
+            </ul>
+        </nav>
+    </aside>
 
     <main>
         <section id="about">
             <h2>About Me</h2>
             <p>
-                Hi, I'm Jiaqi Kevin Yang. I am currently completing a MSc in Computer Science at McGill University. I previously completed my BSc in Software Engineering at McGill. During my undergraduate years, I also did a student exchange semester at Hong Kong Polytechnic University.
+                Hi, I'm Jiaqi Kevin Yang. I am currently completing a MSc in Computer Science at McGill University. I
+                previously completed my BSc in Software Engineering at McGill. During my undergraduate years, I also did
+                a student exchange semester at Hong Kong Polytechnic University.
             </p>
             <p>
-                Professionally, I have worked as a QA Automation intern at dormakaba where I worked on expanding test suites for a smart lock product. I currently mentor over 200 students as a Teaching Assistant in computer architecture and assembly at McGill University.	
+                Professionally, I have worked as a QA Automation intern at dormakaba where I worked on expanding test
+                suites for a smart lock product. I currently mentor over 200 students as a Teaching Assistant in
+                computer architecture and assembly at McGill University.
             </p>
             <p>
-                I am a software engineer proficient in a diverse set of programming languages, including Java, Python, C/C++, C#, and JavaScript/TypeScript. My technical knowledge covers backend and infrastructure technologies alongside Agile development practices. Additionally, I have a strong foundation in core computer science principles like distributed systems, concurrent programming, test-driven development and software design. 
+                I am a software engineer proficient in a diverse set of programming languages, including Java, Python,
+                C/C++, C#, and JavaScript/TypeScript. My technical knowledge covers backend and infrastructure
+                technologies alongside Agile development practices. Additionally, I have a strong foundation in core
+                computer science principles like distributed systems, concurrent programming, test-driven development
+                and software design.
             </p>
             <p>
-                When I step away from the keyboard, I'm usually out working up a sweat. I love long-distance bikepacking (recently completing a tour across most of Hokkaido) and hiking a good mountain. I am also a big fan of badminton and bouldering.
-            </p> 
+                When I step away from the keyboard, I'm usually out working up a sweat. I love long-distance bikepacking
+                (recently completing a tour across most of Hokkaido) and hiking a good mountain. I am also a big fan of
+                badminton and bouldering.
+            </p>
         </section>
 
         <section id="projects">
             <h2>Projects</h2>
 
-            <div class="project">
+            <details class="projects-toc-mobile">
+                <summary>Jump to a project (10)</summary>
+                <ul>
+                    <li><a href="#proxy-infrastructure">Proxy Infrastructure</a></li>
+                    <li><a href="#c-compiler">C Compiler</a></li>
+                    <li><a href="#npc-behavior-language">Custom NPC Behavior Language</a></li>
+                    <li><a href="#game-playing-ai">Game Playing AI</a></li>
+                    <li><a href="#smart-dumbbell">Smart Dumbbell</a></li>
+                    <li><a href="#distributed-middleware">Middleware Server for Distributed Backend</a></li>
+                    <li><a href="#ai-study-assistant">AI Study Assistant</a></li>
+                    <li><a href="#starlit-overwatch">Starlit Overwatch</a></li>
+                    <li><a href="#software-testing">Software Testing Project</a></li>
+                    <li><a href="#os-shell">Operating System Shell</a></li>
+                </ul>
+            </details>
+
+            <div class="project" id="proxy-infrastructure">
                 <h3>Proxy Infrastructure</h3>
                 <div class="project-tech">V2Ray | VLESS | Hysteria </div>
                 <div class="project-date">Jul 2026 - Aug 2026</div>
                 <ul>
                     <li>Configured a remote VPS proxy server to maintain internet access across restricted networks</li>
-                    <li>Deployed modern bypass protocols like VLESS and Hysteria avoid throttling and deep packet inspection</li>
+                    <li>Deployed modern bypass protocols like VLESS and Hysteria avoid throttling and deep packet
+                        inspection</li>
                 </ul>
             </div>
 
-            <div class="project">
+            <div class="project" id="c-compiler">
                 <h3>C Compiler</h3>
                 <div class="project-tech">Java | MIPS Assembly | C </div>
                 <div class="project-date">Jan 2026 - May 2026</div>
                 <ul>
                     <li>Developed a compiler in Java that translated the C programming language into MIPS assembly</li>
-                    <li>Refactored C grammar to LL(k) and developed a recursive-descent parser to generate abstract syntax trees</li>
+                    <li>Refactored C grammar to LL(k) and developed a recursive-descent parser to generate abstract
+                        syntax trees</li>
                     <li>Wrote a custom tokenizer and lexer to facilitate the parsing process</li>
-                    <li>Engineered multi-pass semantic analysis and enforced strong typing, nested scoping and struct alignment</li>
-                    <li>Implemented a code generator using Chaitin's graph coloring to allocate registers, allowing heuristic spilling to memory</li>
-                    <li>Generated target-specific MIPS assembly handling function calling conventions, stack frame layout management, and jump offsets to allow full functionality</li>
+                    <li>Engineered multi-pass semantic analysis and enforced strong typing, nested scoping and struct
+                        alignment</li>
+                    <li>Implemented a code generator using Chaitin's graph coloring to allocate registers, allowing
+                        heuristic spilling to memory</li>
+                    <li>Generated target-specific MIPS assembly handling function calling conventions, stack frame
+                        layout management, and jump offsets to allow full functionality</li>
                 </ul>
             </div>
 
-            <div class="project">
+            <div class="project" id="npc-behavior-language">
                 <h3>Custom NPC Behavior Language</h3>
                 <div class="project-links">
-                    <a href="https://github.com/Redcowbois/NPC-AI-Language" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                    <a href="https://github.com/Redcowbois/NPC-AI-Language" target="_blank"
+                        rel="noopener noreferrer" data-umami-event="Project: Link"
+                        data-umami-event-project="Custom NPC Behavior Language" data-umami-event-type="Code">Code ↗</a>
                 </div>
                 <div class="project-tech">TypeScript | C# | Unity API | Langium | Domain-Specific Language</div>
                 <div class="project-date">Nov 2025 - Apr 2026</div>
                 <ul>
                     <li>Engineering a heirarchical task network based NPC AI framework</li>
-                    <li>Designed a domain-specific language (DSL) for defining NPC behaviors in Unity, enabling game designers to script complex interactions without programming knowledge</li>
-                    <li>Implemented a model-to-text TypeScript-based parser and interpreter for the DSL, integrating it with Unity's C# API to control NPC actions and responses</li>
-                    <li>Developed a real-time debugging tool within Unity to visualize NPC state transitions and behavior execution</li>
+                    <li>Designed a domain-specific language (DSL) for defining NPC behaviors in Unity, enabling game
+                        designers to script complex interactions without programming knowledge</li>
+                    <li>Implemented a model-to-text TypeScript-based parser and interpreter for the DSL, integrating it
+                        with Unity's C# API to control NPC actions and responses</li>
+                    <li>Developed a real-time debugging tool within Unity to visualize NPC state transitions and
+                        behavior execution</li>
                     <li>Implemented semantic analysis rules to statically validate correctness before compile time</li>
                 </ul>
             </div>
 
-            <div class="project">
+            <div class="project" id="game-playing-ai">
                 <h3>Game Playing AI</h3>
                 <div class="project-links">
-                    <a href="https://github.com/Slash-4/COMP424-Fall2025" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                    <a href="https://github.com/Slash-4/COMP424-Fall2025" target="_blank" rel="noopener noreferrer"
+                        data-umami-event="Project: Link" data-umami-event-project="Game Playing AI"
+                        data-umami-event-type="Code">Code
+                        ↗</a>
                 </div>
                 <div class="project-tech">Python | Minimax | Game Theory</div>
                 <div class="project-date">Nov 2025 - Dec 2025</div>
                 <ul>
-                    <li>Engineered an adversarial game-playing AI for Ataxx using minimax search with alpha-beta pruning and iterative deepening under a strict 2-second decision limit</li>
-                    <li>Implemented root-level heuristic move ordering, cutting depth-4 search latency by nearly 50% to consistently reach search depths up to 7</li>
-                    <li>Reduced search-tree branching factor by 33% by implementing move-folding logic that pruned redundant, overlapping single-tile transitions.</li>
+                    <li>Engineered an adversarial game-playing AI for Ataxx using minimax search with alpha-beta pruning
+                        and iterative deepening under a strict 2-second decision limit</li>
+                    <li>Implemented root-level heuristic move ordering, cutting depth-4 search latency by nearly 50% to
+                        consistently reach search depths up to 7</li>
+                    <li>Reduced search-tree branching factor by 33% by implementing move-folding logic that pruned
+                        redundant, overlapping single-tile transitions.</li>
                 </ul>
             </div>
 
-            <div class="project">
+            <div class="project" id="smart-dumbbell">
                 <h3>Smart Dumbbell</h3>
                 <div class="project-links">
-                    <a href="https://github.com/Redcowbois/SmartBell" target="_blank" rel="noopener noreferrer">Code ↗</a>
-                    <a href="https://devpost.com/software/smartbell-zbjg72" target="_blank" rel="noopener noreferrer">Devpost ↗</a>
+                    <a href="https://github.com/Redcowbois/SmartBell" target="_blank" rel="noopener noreferrer"
+                        data-umami-event="Project: Link" data-umami-event-project="Smart Dumbbell"
+                        data-umami-event-type="Code">Code
+                        ↗</a>
+                    <a href="https://devpost.com/software/smartbell-zbjg72" target="_blank"
+                        rel="noopener noreferrer" data-umami-event="Project: Link"
+                        data-umami-event-project="Smart Dumbbell" data-umami-event-type="Devpost">Devpost ↗</a>
                 </div>
                 <div class="project-tech">Python | Flask | MQTT | Computer Vision | Multithreading</div>
                 <div class="project-date">Nov 2025</div>
                 <ul>
-                    <li>Developed a smart dumbbell system that tracks and analyzes user exercise performance using computer vision and IoT technologies</li>
-                    <li>Implemented a Flask-based web application to visualize real-time exercise data and provide feedback</li>
-                    <li>Utilized MQTT protocol for efficient communication between the dumbbell's sensors and the web application</li>
-                    <li>Designed a multithreaded architecture to handle concurrent data processing and user interactions</li>
-                    <li>Designed a JS/HTML/CSS site that polls REST endpoints and uses a SQLite3 database to show live stats</li>
-                    <li>Served as a technical lead for backend and systems integration, coordinating hardware and software teams</li>
+                    <li>Developed a smart dumbbell system that tracks and analyzes user exercise performance using
+                        computer vision and IoT technologies</li>
+                    <li>Implemented a Flask-based web application to visualize real-time exercise data and provide
+                        feedback</li>
+                    <li>Utilized MQTT protocol for efficient communication between the dumbbell's sensors and the web
+                        application</li>
+                    <li>Designed a multithreaded architecture to handle concurrent data processing and user interactions
+                    </li>
+                    <li>Designed a JS/HTML/CSS site that polls REST endpoints and uses a SQLite3 database to show live
+                        stats</li>
+                    <li>Served as a technical lead for backend and systems integration, coordinating hardware and
+                        software teams</li>
                 </ul>
             </div>
 
-            <div class="project">
+            <div class="project" id="distributed-middleware">
                 <h3>Middleware Server for Distributed Backend</h3>
                 <div class="project-tech">Java | TCP Sockets | Distributed Systems</div>
                 <div class="project-date">Sep 2025 - Oct 2025</div>
                 <ul>
-                    <li>Engineered a distributed reservation system in Java with a middleware server to handle concurrent client requests and route them to replicated backend resource managers</li>
-                    <li>Developed non-blocking communication protocol using TCP Sockets, enabling asynchronous message passing between the middleware and multiple resource servers to ensure high throughput</li>
-                    <li>Validated the system's correctness through testing in a simulated 7-machine distributed network</li>
-                    <li>Designed atomic remote procedure calls to guarantee shared-memory states with zero data races</li>
+                    <li>Engineered a distributed reservation system in Java with a middleware server to handle
+                        concurrent client requests and route them to replicated backend resource managers</li>
+                    <li>Developed non-blocking communication protocol using TCP Sockets, enabling asynchronous message
+                        passing between the middleware and multiple resource servers to ensure high throughput</li>
+                    <li>Validated the system's correctness through testing in a simulated 7-machine distributed network
+                    </li>
+                    <li>Designed atomic remote procedure calls to guarantee shared-memory states with zero data races
+                    </li>
                 </ul>
             </div>
 
-            <div class="project">
+            <div class="project" id="ai-study-assistant">
                 <h3>AI Study Assistant</h3>
                 <div class="project-links">
-                    <a href="https://github.com/Redcowbois/Omni-Study-Helper" target="_blank" rel="noopener noreferrer">Code ↗</a>
-                    <a href="https://devpost.com/software/omni-3je0zh" target="_blank" rel="noopener noreferrer">Devpost ↗</a>
+                    <a href="https://github.com/Redcowbois/Omni-Study-Helper" target="_blank"
+                        rel="noopener noreferrer" data-umami-event="Project: Link"
+                        data-umami-event-project="AI Study Assistant" data-umami-event-type="Code">Code ↗</a>
+                    <a href="https://devpost.com/software/omni-3je0zh" target="_blank" rel="noopener noreferrer"
+                        data-umami-event="Project: Link" data-umami-event-project="AI Study Assistant"
+                        data-umami-event-type="Devpost">Devpost
+                        ↗</a>
                 </div>
                 <div class="project-tech">Python | LLM Integration | Django | OpenAI Whisper</div>
                 <div class="project-date">Nov 2024</div>
                 <ul>
-                    <li>Deployed a local Qwen 2.5 pipeline, integrating a large language model into a full-stack Django web app to generate various study tools such as summaries, flashcards, study podcasts and quizzes</li>
-                    <li>Integrated OpenAI Whisper, enabling real-time audio transcriptions for the model to process </li>
+                    <li>Deployed a local Qwen 2.5 pipeline, integrating a large language model into a full-stack Django
+                        web app to generate various study tools such as summaries, flashcards, study podcasts and
+                        quizzes</li>
+                    <li>Integrated OpenAI Whisper, enabling real-time audio transcriptions for the model to process
+                    </li>
                 </ul>
             </div>
-            
-            <div class="project">
+
+            <div class="project" id="starlit-overwatch">
                 <h3>Starlit Overwatch</h3>
                 <div class="project-links">
-                    <a href="https://github.com/NinthKW/COMP361-Project" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                    <a href="https://github.com/NinthKW/COMP361-Project" target="_blank" rel="noopener noreferrer"
+                        data-umami-event="Project: Link" data-umami-event-project="Starlit Overwatch"
+                        data-umami-event-type="Code">Code
+                        ↗</a>
                 </div>
                 <div class="project-tech">C# | Unity | SQL</div>
                 <div class="project-date">Sep 2024 - Apr 2025</div>
                 <ul>
-                    <li>Developed modular Unity game architecture using the Model-View-Controller pattern to reduce coupling and improve scalability for a 2D turn-based game</li>
-                    <li>Integrated a SQLite3 database, designed schemas and wrote efficient SQL queries to efficiently load game state, entities and progression data at runtime</li>
-                    <li>Authored design documents and UML diagrams to define system architecture before implementation</li>
+                    <li>Developed modular Unity game architecture using the Model-View-Controller pattern to reduce
+                        coupling and improve scalability for a 2D turn-based game</li>
+                    <li>Integrated a SQLite3 database, designed schemas and wrote efficient SQL queries to efficiently
+                        load game state, entities and progression data at runtime</li>
+                    <li>Authored design documents and UML diagrams to define system architecture before implementation
+                    </li>
                 </ul>
             </div>
-            
-            <div class="project">
+
+            <div class="project" id="software-testing">
                 <h3>Software Testing Project</h3>
                 <div class="project-tech">Cucumber | JUnit | Python | SonarQube</div>
                 <div class="project-date">Sep 2024 - Dec 2024</div>
-                <ul> 
+                <ul>
                     <li>Assessed a to-do list app using exploratory testing sessions to find more than 10 new bugs</li>
                     <li>Designed a large suite of unit tests using Cucumber, Gherkin and Python</li>
-                    <li>Conducted a static analysis of the program using SonarQube to identify code smells and bad practices</li>
+                    <li>Conducted a static analysis of the program using SonarQube to identify code smells and bad
+                        practices</li>
                     <li>Executed stress tests and performance monitoring with Windows perfmon</li>
                 </ul>
             </div>
-            
 
-            <div class="project">
+
+            <div class="project" id="os-shell">
                 <h3>Operating System Shell</h3>
                 <div class="project-tech">C | Linux | Shell Scripting</div>
                 <div class="project-date">Sep 2023 - Dec 2023</div>
-                <ul> 
+                <ul>
                     <li>Developed a simulated operating system shell in C that supports custom command execution</li>
                     <li>Constructed a scheduler and implemented multiple scheduling policies for processes </li>
                     <li>Simulated memory management through frame allocation and page replacement algorithms</li>
                     <li>Enabled concurrent multi-threaded execution of tasks using pthreads </li>
                 </ul>
-            </div> 
+            </div>
 
             <!-- <div class="project">
                 <h3>Placeholder</h3>
@@ -202,79 +307,85 @@
             </div> -->
         </section>
 
-    <section id="education">
-    <h2>Education</h2>
+        <section id="education">
+            <h2>Education</h2>
 
-    <div class="edu-item">
-        <div class="edu-header">
-            <div class="edu-title">
-                <h3>Master of Science in Computer Science</h3>
-                <span class="edu-degree">McGill University</span>
-                <span class="edu-date">Sep 2026 - Dec 2027</span>
+            <div class="edu-item">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3>Master of Science in Computer Science</h3>
+                        <span class="edu-degree">McGill University</span>
+                        <span class="edu-date">Sep 2026 - Dec 2027</span>
+                    </div>
+                </div>
+                <div class="edu-details">
+                    <span class="edu-label">Relevant Coursework:</span>
+                    <div class="course-tags">
+                        <span>Machine Learning</span>
+                        <span>Computer Vision</span>
+                        <span>Computer Graphics</span>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="edu-details">
-            <span class="edu-label">Relevant Coursework:</span>
-            <div class="course-tags">
-                <span>Machine Learning</span>
-                <span>Computer Vision</span>
-                <span>Computer Graphics</span>
-            </div>
-        </div>
-    </div>
 
-    <div class="edu-item">
-        <div class="edu-header">
-            <div class="edu-title">
-                <h3>Undergraduate Exchange Program</h3>
-                <span class="edu-degree">Hong Kong Polytechnic University</span>
-                <span class="edu-date">Jan 2024 - May 2024</span>
+            <div class="edu-item">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3>Undergraduate Exchange Program</h3>
+                        <span class="edu-degree">Hong Kong Polytechnic University</span>
+                        <span class="edu-date">Jan 2024 - May 2024</span>
+                    </div>
+                </div>
+                <div class="edu-details">
+                    <span class="edu-label">Relevant Coursework:</span>
+                    <div class="course-tags">
+                        <span>Networks</span>
+                        <span>Security & Cryptography</span>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="edu-details">
-            <span class="edu-label">Relevant Coursework:</span>
-            <div class="course-tags">
-                <span>Networks</span>
-                <span>Security & Cryptography</span>
-            </div>
-        </div>
-    </div>
 
-    <div class="edu-item">
-        <div class="edu-header">
-            <div class="edu-title">
-                <h3>Bachelor of Science in Software Engineering</h3>
-                <span class="edu-degree">McGill University</span>
-                <span class="edu-date">Sep 2022 - May 2026</span>
+            <div class="edu-item">
+                <div class="edu-header">
+                    <div class="edu-title">
+                        <h3>Bachelor of Science in Software Engineering</h3>
+                        <span class="edu-degree">McGill University</span>
+                        <span class="edu-date">Sep 2022 - May 2026</span>
+                    </div>
+                </div>
+                <div class="edu-details">
+                    <span class="edu-label">Relevant Coursework:</span>
+                    <div class="course-tags">
+                        <span>Distributed Systems</span>
+                        <span>Operating Systems</span>
+                        <span>Compiler Design</span>
+                        <span>Algorithm Design</span>
+                        <span>Concurrent Programming</span>
+                        <span>Software Design</span>
+                        <span>Database Systems</span>
+                        <span>Artificial Intelligence</span>
+                        <span>Software Testing</span>
+                        <span>Functional Programming</span>
+                        <span>Language Engineering</span>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="edu-details">
-            <span class="edu-label">Relevant Coursework:</span>
-            <div class="course-tags">
-                <span>Distributed Systems</span>
-                <span>Operating Systems</span>
-                <span>Compiler Design</span>
-                <span>Algorithm Design</span>
-                <span>Concurrent Programming</span>
-                <span>Software Design</span>
-                <span>Database Systems</span>
-                <span>Artificial Intelligence</span>
-                <span>Software Testing</span>
-                <span>Functional Programming</span>
-                <span>Language Engineering</span>
-            </div>
-        </div>
-    </div>
-</section>
+        </section>
     </main>
 
     <footer>
         <p>Jiaqi Kevin Yang</p>
         <p>jiaqi.kevin.yang@outlook.com • (514) 568-4803 •
-            <a href="https://github.com/Redcowbois" target="_blank">GitHub</a> •
-            <a href="https://www.linkedin.com/in/jiaqi-kevin-yang/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/Redcowbois" target="_blank" data-umami-event="Contact: GitHub"
+                data-umami-event-location="footer">GitHub</a> •
+            <a href="https://www.linkedin.com/in/jiaqi-kevin-yang/" target="_blank" data-umami-event="Contact: LinkedIn"
+                data-umami-event-location="footer">LinkedIn</a>
         </p>
     </footer>
+
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top"
+        data-umami-event="Click: Back to Top">&#8593;
+        Top</button>
 
     <script>
         function moveSlide(button, direction) {
@@ -284,10 +395,6 @@
             slideshow.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
         }
     </script>
-
-    <script data-goatcounter="https://redcowboys.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js">
-    </script>
-
 </body>
+
 </html>

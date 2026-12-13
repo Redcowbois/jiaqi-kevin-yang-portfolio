@@ -25,3 +25,125 @@
         lastTick = Date.now();
     }, 1000);
 })();
+
+(function () {
+    function trackEvent(name, data) {
+        if (!window.umami) return;
+        if (data) {
+            window.umami.track(name, data);
+        } else {
+            window.umami.track(name);
+        }
+    }
+
+    const sidebarToc = document.querySelector('.sidebar-toc');
+    const tocLinks = Array.from(document.querySelectorAll('.sidebar-toc .toc-link'));
+    const targets = tocLinks
+        .map(function (link) {
+            const id = link.getAttribute('href').slice(1);
+            const el = document.getElementById(id);
+            return el ? { id: id, el: el, link: link } : null;
+        })
+        .filter(Boolean);
+
+    const backToTopBtn = document.getElementById('back-to-top');
+    const mobileToc = document.querySelector('.projects-toc-mobile');
+
+    if (sidebarToc) {
+        sidebarToc.addEventListener('click', function (event) {
+            const link = event.target.closest('a.toc-link');
+            if (!link) return;
+            trackEvent('Sidebar: Click', {
+                target: link.textContent.trim(),
+                id: link.getAttribute('href').slice(1)
+            });
+        });
+    }
+
+    if (mobileToc) {
+        mobileToc.addEventListener('toggle', function () {
+            if (mobileToc.open) {
+                trackEvent('Mobile TOC: Open');
+            }
+        });
+
+        mobileToc.addEventListener('click', function (event) {
+            const link = event.target.closest('a');
+            if (!link) return;
+            trackEvent('Mobile TOC: Click', {
+                target: link.textContent.trim(),
+                id: link.getAttribute('href').slice(1)
+            });
+            mobileToc.open = false;
+        });
+    }
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    const scrollMilestones = [50, 90];
+    const reachedMilestones = {};
+
+    let ticking = false;
+
+    function updateOnScroll() {
+        ticking = false;
+
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('visible', window.scrollY > 350);
+        }
+
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollable > 0) {
+            const pct = Math.round((window.scrollY / scrollable) * 100);
+            for (let m = 0; m < scrollMilestones.length; m++) {
+                const depth = scrollMilestones[m];
+                if (pct >= depth && !reachedMilestones[depth]) {
+                    reachedMilestones[depth] = true;
+                    trackEvent('Scroll Depth', { depth: depth + '%' });
+                }
+            }
+        }
+
+        if (targets.length === 0) return;
+
+        const scrollBottom = window.innerHeight + window.scrollY;
+        const docHeight = document.documentElement.scrollHeight;
+        let activeId = targets[0].id;
+
+        if (scrollBottom >= docHeight - 10) {
+            activeId = targets[targets.length - 1].id;
+        } else {
+            const offset = Math.min(window.innerHeight * 0.25, 180);
+            for (let i = 0; i < targets.length; i++) {
+                if (targets[i].el.getBoundingClientRect().top <= offset) {
+                    activeId = targets[i].id;
+                }
+            }
+        }
+
+        for (let i = 0; i < targets.length; i++) {
+            const isActive = targets[i].id === activeId;
+            targets[i].link.classList.toggle('active', isActive);
+            if (isActive) {
+                targets[i].link.setAttribute('aria-current', 'location');
+            } else {
+                targets[i].link.removeAttribute('aria-current');
+            }
+        }
+    }
+
+    function requestUpdate() {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateOnScroll);
+        }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    updateOnScroll();
+})();
