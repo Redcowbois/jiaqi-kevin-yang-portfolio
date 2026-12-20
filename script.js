@@ -36,9 +36,7 @@
         }
     }
 
-    const headerEl = document.querySelector('header');
     const sidebarToc = document.querySelector('.sidebar-toc');
-    const tocTitleEl = document.querySelector('.sidebar-toc .toc-title');
     const tocLinks = Array.from(document.querySelectorAll('.sidebar-toc .toc-link'));
     const targets = tocLinks
         .map(function (link) {
@@ -93,11 +91,6 @@
 
     function updateOnScroll() {
         ticking = false;
-
-        if (sidebarToc && headerEl && tocTitleEl) {
-            const alignedTop = headerEl.getBoundingClientRect().bottom - tocTitleEl.offsetHeight;
-            sidebarToc.style.top = Math.max(32, alignedTop) + 'px';
-        }
 
         if (backToTopBtn) {
             backToTopBtn.classList.toggle('visible', window.scrollY > 350);
