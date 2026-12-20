@@ -21,7 +21,7 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--bg-color);
-    max-width: 750px;
+    max-width: 880px;
     margin: 0 auto;
     padding: 2rem;
 }
@@ -111,7 +111,7 @@ nav a:hover {
 
 /* Resume Button Styling */
 .btn {
-    background-color: #cde0f2;
+    background-color: #d6dfe7;
     color: #1a2633 !important;
     border: none;
     padding: 0.4rem 0.8rem;
@@ -121,7 +121,7 @@ nav a:hover {
 }
 
 .btn:hover {
-    background-color: #b9d2ea;
+    background-color: #c4d0db;
     text-decoration: none;
 }
 
@@ -409,8 +409,7 @@ section,
 @media (min-width: 1140px) {
     @media (min-width: 1180px) {
         body {
-            margin-left: max(276px, calc(50% - 407px));
-            margin-left: max(316px, calc(50% - 407px));
+            margin-left: max(316px, calc(50% - 472px));
             margin-right: auto;
         }
 
@@ -422,7 +421,7 @@ section,
             bottom: 0;
             width: 300px;
             box-sizing: border-box;
-            background-color: #cde0f2;
+            background-color: #d6dfe7;
             padding: 2.35rem 2rem 2rem 3.25rem;
             overflow-y: auto;
             scrollbar-width: thin;
@@ -642,7 +641,7 @@ section,
             padding: 0.45rem 0.85rem;
             border-radius: 0;
             border: none;
-            background-color: #cde0f2;
+            background-color: #d6dfe7;
             color: #1a2633;
             font-family: inherit;
             font-size: 0.88rem;
@@ -655,9 +654,9 @@ section,
             z-index: 50;
         }
 
-        @media (min-width: 1380px) {
+        @media (min-width: 1510px) {
             .back-to-top {
-                left: calc(50% + 412px);
+                left: calc(50% + 477px);
                 right: auto;
                 bottom: 2rem;
             }
@@ -669,7 +668,7 @@ section,
         }
 
         .back-to-top:hover {
-            background-color: #b9d2ea;
+            background-color: #c4d0db;
         }
 
         .back-to-top:focus-visible {
