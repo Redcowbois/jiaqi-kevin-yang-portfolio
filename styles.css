@@ -111,8 +111,8 @@ nav a:hover {
 
 /* Resume Button Styling */
 .btn {
-    background-color: #d6dfe7;
-    color: #1a2633 !important;
+    background-color: #2b4c7e;
+    color: #ffffff !important;
     border: none;
     padding: 0.4rem 0.8rem;
     border-radius: 0;
@@ -121,7 +121,7 @@ nav a:hover {
 }
 
 .btn:hover {
-    background-color: #c4d0db;
+    background-color: #213c64;
     text-decoration: none;
 }
 
