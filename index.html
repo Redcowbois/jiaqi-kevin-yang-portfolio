@@ -49,7 +49,6 @@
                 <li>
                     <a href="#projects" class="toc-link toc-projects-link">Projects</a>
                     <ul class="toc-sublist">
-                        <li><a href="#proxy-infrastructure" class="toc-link">Proxy Infrastructure</a></li>
                         <li><a href="#c-compiler" class="toc-link">C Compiler</a></li>
                         <li><a href="#npc-behavior-language" class="toc-link">Custom NPC Behavior Language</a></li>
                         <li><a href="#game-playing-ai" class="toc-link">Game Playing AI</a></li>
@@ -57,7 +56,6 @@
                         <li><a href="#distributed-middleware" class="toc-link">Middleware Server</a></li>
                         <li><a href="#ai-study-assistant" class="toc-link">AI Study Assistant</a></li>
                         <li><a href="#starlit-overwatch" class="toc-link">Starlit Overwatch</a></li>
-                        <li><a href="#software-testing" class="toc-link">Software Testing Project</a></li>
                         <li><a href="#os-shell" class="toc-link">Operating System Shell</a></li>
                     </ul>
                 </li>
@@ -96,13 +94,14 @@
         <section id="about">
             <h2>About Me</h2>
             <p>
-                Hi, I'm Jiaqi Kevin Yang. I am currently completing a MSc in Computer Science at McGill University. I
+                Hi, I'm Jiaqi Kevin Yang. I am currently completing an MSc in Computer Science at McGill University. I
                 previously completed my BSc in Software Engineering at McGill. During my undergraduate years, I also did
                 a student exchange semester at Hong Kong Polytechnic University.
             </p>
             <p>
-                Professionally, I have worked as a QA Automation intern at dormakaba where I expanded test
-                suites for a smart lock product and architected a load testing framework. I currently mentor over 200
+                Professionally, I have worked as a QA Automation intern at dormakaba where I added over 50 tests to
+                validation
+                suites for a smart lock product and architected a load testing framework. I also mentored over 200
                 students as a Teaching Assistant in computer architecture and assembly at McGill University.
             </p>
             <p>
@@ -124,7 +123,7 @@
             <h2>Projects</h2>
 
             <details class="projects-toc-mobile">
-                <summary>Jump to a project (10)</summary>
+                <summary>Jump to a project (8)</summary>
                 <ul>
                     <li><a href="#c-compiler">C Compiler</a></li>
                     <li><a href="#npc-behavior-language">Custom NPC Behavior Language</a></li>
@@ -141,7 +140,7 @@
                 <h3>C Compiler</h3>
                 <div class="project-links">
                     <a href="https://redcowbois.github.io/compiler-demo/" target="_blank" rel="noopener noreferrer"
-                        data-umami-event="Project: Link" data-umami-event-project="Custom NPC Behavior Language"
+                        data-umami-event="Project: Link" data-umami-event-project="Compiler Demo"
                         data-umami-event-type="Code">Demo App ↗</a>
                 </div>
                 <div class="project-tech">Java | MIPS Assembly | C </div>
@@ -170,7 +169,7 @@
                 <div class="project-tech">TypeScript | C# | Unity API | Langium | Domain-Specific Language</div>
                 <div class="project-date">Nov 2025 - Apr 2026</div>
                 <ul>
-                    <li>Engineering a heirarchical task network based NPC AI framework</li>
+                    <li>Engineered a hierarchical task network based NPC AI framework</li>
                     <li>Designed a domain-specific language (DSL) for defining NPC behaviors in Unity, enabling game
                         designers to script complex interactions without programming knowledge</li>
                     <li>Implemented a model-to-text TypeScript-based parser and interpreter for the DSL, integrating it
@@ -206,7 +205,7 @@
                         consistently reach search depths up to 7</li>
                     <li>Reduced search-tree branching factor by 33% by implementing move-folding logic that pruned
                         redundant, overlapping single-tile transitions</li>
-                    <li>Deployed a demo web app built on FASTApi on Google Cloud Run</li>
+                    <li>Deployed a demo web app built on FastApi on Google Cloud Run</li>
                 </ul>
             </div>
 
@@ -246,7 +245,7 @@
                 <ul>
                     <li>Engineered a distributed reservation system in Java with a middleware server to handle
                         concurrent client requests and route them to replicated backend resource managers</li>
-                    <li>Developed non-blocking communication protocol using TCP Sockets, enabling asynchronous message
+                    <li>Developed a non-blocking communication protocol using TCP Sockets, enabling asynchronous message
                         passing between the middleware and multiple resource servers to ensure high throughput</li>
                     <li>Validated the system's correctness through testing in a simulated 7-machine distributed network
                     </li>
@@ -290,7 +289,7 @@
                 <ul>
                     <li>Developed modular Unity game architecture using the Model-View-Controller pattern to reduce
                         coupling and improve scalability for a 2D turn-based game</li>
-                    <li>Integrated a SQLite3 database, designed schemas and wrote efficient SQL queries to efficiently
+                    <li>Integrated a SQLite3 database, designed schemas and wrote efficient SQL queries to
                         load game state, entities and progression data at runtime</li>
                     <li>Authored design documents and UML diagrams to define system architecture before implementation
                     </li>
