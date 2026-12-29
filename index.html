@@ -34,6 +34,7 @@
         <div class="header-top">
             <h1 id="test"><b>Jiaqi Kevin Yang</b></h1>
             <nav class="nav-bar">
+                <a href="#experience" data-umami-event="Nav: Experience">Experience</a>
                 <a href="#projects" data-umami-event="Nav: Projects">Projects</a>
                 <a href="#education" data-umami-event="Nav: Education">Education</a>
                 <a href="#leadership" data-umami-event="Nav: Leadership">Leadership</a>
@@ -59,6 +60,7 @@
             <div class="toc-title">Contents</div>
             <ul class="toc-list">
                 <li><a href="#about" class="toc-link toc-about-link">About</a></li>
+                <li><a href="#experience" class="toc-link toc-section-link">Experience</a></li>
                 <li>
                     <a href="#projects" class="toc-link toc-projects-link">Projects</a>
                     <ul class="toc-sublist"></ul>
@@ -99,8 +101,8 @@
             <h2>About Me</h2>
             <p>
                 Hi, I'm Jiaqi Kevin Yang. I am currently completing an MSc in Computer Science at McGill University. I
-                previously completed my BSc in Software Engineering at McGill. During my undergraduate years, I also did
-                a student exchange semester at Hong Kong Polytechnic University.
+                previously completed my BSc in Software Engineering at McGill. During my undergraduate years, I
+                completed a student exchange semester at Hong Kong Polytechnic University.
             </p>
             <p>
                 Professionally, I have worked as a QA Automation intern at dormakaba where I added over 50 tests to
@@ -110,17 +112,49 @@
             </p>
             <p>
                 I am a software engineer proficient in a diverse set of programming languages, including Java, Python,
-                C/C++, C#, and JavaScript/TypeScript. My technical knowledge covers backend and infrastructure
+                and C++. My technical knowledge covers backend and infrastructure
                 technologies. Additionally, I have a strong foundation in core computer science principles like
                 distributed systems, concurrent programming, test-driven development
                 and software design. Currently, my interests lie in machine learning projects and the integration of
-                open weight models into various applications.
+                open weight models into applications.
             </p>
             <p>
                 When I step away from the keyboard, I'm usually out working up a sweat. I love long-distance bikepacking
                 (recently completing a tour across most of Hokkaido) and hiking a good mountain. I am also a big fan of
                 badminton and bouldering.
             </p>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+
+            <div class="experience-item">
+                <h3>Teaching Assistant</h3>
+                <div class="experience-org">McGill University</div>
+                <div class="experience-date">Aug 2026 - Dec 2026</div>
+                <ul>
+                    <li>Mentored students in circuits, MIPS assembly, and computer architecture</li>
+                    <li>Hosted office hours to help 200+ students with technical questions, providing targeted low-level
+                        code reviews</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>QA Automation Intern</h3>
+                <div class="experience-org">dormakaba</div>
+                <div class="experience-date">May 2025 - Aug 2025</div>
+                <ul>
+                    <li>Built a custom Locust load testing framework that simulated up to 1,000 concurrent users and
+                        evaluated backend API behavior under stress patterns to uncover bottlenecks and scalability
+                        issues</li>
+                    <li>Eliminated 20+ hours of manual regression and integration testing per release cycle by extending
+                        a RESTful Flask API on a Raspberry Pi-powered hardware testing jig</li>
+                    <li>Removed hardcoded credentials across 3 repositories by integrating AWS SSO and Parameter Store
+                    </li>
+                    <li>Integrated 50+ Java end-to-end validation tests into CI/CD pipelines across firmware and cloud
+                        releases</li>
+                </ul>
+            </div>
         </section>
 
         <section id="projects">
@@ -155,7 +189,7 @@
             </div>
 
             <div class="project" id="npc-behavior-language">
-                <h3>Custom NPC Behavior Language</h3>
+                <h3>NPC Behavior Language</h3>
                 <div class="project-links">
                     <a href="https://github.com/Redcowbois/NPC-AI-Language" target="_blank" rel="noopener noreferrer"
                         data-umami-event="Project: Link" data-umami-event-project="Custom NPC Behavior Language"
@@ -171,7 +205,7 @@
                         with Unity's C# API to control NPC actions and responses</li>
                     <li>Developed a real-time debugging tool within Unity to visualize NPC state transitions and
                         behavior execution</li>
-                    <li>Implemented semantic analysis rules to statically validate correctness before compile time</li>
+                    <li>Implemented semantic analysis rules to statically validate correctness at compile time</li>
                 </ul>
             </div>
 
@@ -191,7 +225,7 @@
                         data-umami-event-type="Code">Agent Code
                         ↗</a>
                 </div>
-                <div class="project-tech">Python | Minimax | Game Theory</div>
+                <div class="project-tech">Python</div>
                 <div class="project-date">Nov 2025 - Dec 2025</div>
                 <ul>
                     <li>Engineered an adversarial game-playing AI for Ataxx using minimax search with alpha-beta pruning
@@ -200,7 +234,7 @@
                         consistently reach search depths up to 7</li>
                     <li>Reduced search-tree branching factor by 33% by implementing move-folding logic that pruned
                         redundant, overlapping single-tile transitions</li>
-                    <li>Deployed a demo web app built on FastApi on Google Cloud Run</li>
+                    <li>Deployed a demo web app built with FastApi on Google Cloud Run</li>
                 </ul>
             </div>
 
@@ -242,9 +276,10 @@
                         concurrent client requests and route them to replicated backend resource managers</li>
                     <li>Developed a non-blocking communication protocol using TCP Sockets, enabling asynchronous message
                         passing between the middleware and multiple resource servers to ensure high throughput</li>
-                    <li>Validated the system's correctness through testing in a simulated 7-machine distributed network
+                    <li>Validated the system's correctness through testing in a simulated 10-machine distributed network
                     </li>
-                    <li>Designed atomic remote procedure calls to guarantee shared-memory states with zero data races
+                    <li>Designed atomic remote procedure calls to guarantee thread-safe shared states with zero
+                        data races
                     </li>
                 </ul>
             </div>
@@ -327,7 +362,7 @@
                     <div class="edu-title">
                         <h3>Master of Science in Computer Science</h3>
                         <span class="edu-degree">McGill University</span>
-                        <span class="edu-date">Sep 2026 - Dec 2027</span>
+                        <span class="edu-date">Sep 2026 - May 2028</span>
                     </div>
                 </div>
                 <div class="edu-details">
@@ -429,7 +464,10 @@
 
     <footer>
         <p>Jiaqi Kevin Yang</p>
-        <p>jiaqi.kevin.yang@outlook.com • (514) 568-4803 •
+        <p><a href="mailto:jiaqi.kevin.yang@outlook.com" data-umami-event="Contact: Email"
+                data-umami-event-location="footer">jiaqi.kevin.yang@outlook.com</a> •
+            <a href="tel:+15145684803" data-umami-event="Contact: Phone" data-umami-event-location="footer">+1 (514)
+                568-4803</a> •
             <a href="https://github.com/Redcowbois" target="_blank" rel="noopener noreferrer"
                 data-umami-event="Contact: GitHub" data-umami-event-location="footer">GitHub</a> •
             <a href="https://www.linkedin.com/in/jiaqi-kevin-yang/" target="_blank" rel="noopener noreferrer"
