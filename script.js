@@ -37,6 +37,62 @@
     }
 
     const sidebarToc = document.querySelector('.sidebar-toc');
+    const mobileToc = document.querySelector('.projects-toc-mobile');
+
+    // Dynamically populate sidebar and mobile project lists from #projects .project
+    const projectEls = Array.from(document.querySelectorAll('#projects .project'));
+    const projects = projectEls
+        .map(function (el) {
+            const heading = el.querySelector('h3');
+            if (!heading) return null;
+            const title = heading.textContent.trim();
+            if (!el.id) {
+                el.id = title
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-|-$/g, '');
+            }
+            return {
+                id: el.id,
+                title: title,
+                shortTitle: el.getAttribute('data-toc-label') || title
+            };
+        })
+        .filter(Boolean);
+
+    const sidebarProjectList = document.querySelector('.sidebar-toc .toc-sublist');
+    if (sidebarProjectList) {
+        sidebarProjectList.textContent = '';
+        projects.forEach(function (project) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + project.id;
+            a.className = 'toc-link';
+            a.textContent = project.shortTitle;
+            li.appendChild(a);
+            sidebarProjectList.appendChild(li);
+        });
+    }
+
+    if (mobileToc) {
+        const mobileSummary = mobileToc.querySelector('summary');
+        const mobileList = mobileToc.querySelector('ul');
+        if (mobileSummary) {
+            mobileSummary.textContent = 'Jump to a project (' + projects.length + ')';
+        }
+        if (mobileList) {
+            mobileList.textContent = '';
+            projects.forEach(function (project) {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + project.id;
+                a.textContent = project.title;
+                li.appendChild(a);
+                mobileList.appendChild(li);
+            });
+        }
+    }
+
     const tocLinks = Array.from(document.querySelectorAll('.sidebar-toc .toc-link'));
     const targets = tocLinks
         .map(function (link) {
@@ -47,7 +103,6 @@
         .filter(Boolean);
 
     const backToTopBtn = document.getElementById('back-to-top');
-    const mobileToc = document.querySelector('.projects-toc-mobile');
 
     if (sidebarToc) {
         sidebarToc.addEventListener('click', function (event) {
