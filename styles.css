@@ -165,7 +165,7 @@ a:hover {
 }
 
 section {
-    margin-bottom: 5rem;
+    margin-bottom: 6.5rem;
 }
 
 section > p {
@@ -190,8 +190,15 @@ section > p {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+.project-summary {
+    margin: 0.75rem 0 0 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 82ch;
+}
+
 .project ul {
-    margin: 0.85rem 0 0 0;
+    margin: 0.65rem 0 0 0;
     padding-left: 1.25rem;
 }
 

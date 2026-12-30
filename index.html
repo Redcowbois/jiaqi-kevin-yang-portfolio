@@ -8,20 +8,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="styles.css?v=18">
     <title>Jiaqi Kevin Yang - Portfolio</title>
     <meta name="description"
-        content="Portfolio of Jiaqi Kevin Yang, MSc Computer Science student at McGill University and software engineer focused on backend systems, compilers, and AI.">
+        content="Portfolio of Jiaqi Kevin Yang, MSc Computer Science student at McGill University and software engineer focused on backend systems, compilers and AI.">
     <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jiaqi-kevin-yang.dev/">
     <meta property="og:title" content="Jiaqi Kevin Yang - Portfolio">
     <meta property="og:description"
-        content="MSc Computer Science student at McGill University. Projects in compilers, distributed systems, AI, and full-stack software engineering.">
+        content="MSc Computer Science student at McGill University. Projects in compilers, distributed systems, AI and full-stack software engineering.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Jiaqi Kevin Yang - Portfolio">
     <meta name="twitter:description"
-        content="MSc Computer Science student at McGill University. Projects in compilers, distributed systems, AI, and full-stack software engineering.">
+        content="MSc Computer Science student at McGill University. Projects in compilers, distributed systems, AI and full-stack software engineering.">
 
     <script defer src="https://inf.jiaqi-kevin-yang.dev/app.js" data-website-id="5df426c7-1108-4dc8-b166-95f231de6f7d"
         data-domains="jiaqi-kevin-yang.dev,www.jiaqi-kevin-yang.dev"></script>
@@ -101,12 +101,13 @@
             <h2>About Me</h2>
             <p>
                 Hi, I'm Jiaqi Kevin Yang. I am currently completing an MSc in Computer Science at McGill University. I
-                previously completed my BSc in Software Engineering at McGill. During my undergraduate years, I
-                completed a student exchange semester at Hong Kong Polytechnic University.
+                previously completed my BSc in Software Engineering at McGill. In addition, during my undergraduate
+                years, I
+                participated in a student exchange semester at Hong Kong Polytechnic University.
             </p>
             <p>
                 I am a software engineer proficient in a diverse set of programming languages, including Java, Python,
-                and C++. My technical knowledge covers backend and infrastructure
+                C++ and TypeScript. My technical knowledge covers backend and infrastructure
                 technologies. Additionally, I have a strong foundation in core computer science principles like
                 distributed systems, concurrent programming, test-driven development
                 and software design. Currently, my interests lie in machine learning projects and the integration of
@@ -127,7 +128,7 @@
                 <div class="experience-org">McGill University</div>
                 <div class="experience-date">Aug 2026 - Dec 2026</div>
                 <ul>
-                    <li>Mentored students in circuits, MIPS assembly, and computer architecture</li>
+                    <li>Mentored students in circuits, MIPS assembly and computer architecture</li>
                     <li>Hosted office hours to help 200+ students with technical questions, providing targeted low-level
                         code reviews</li>
                 </ul>
@@ -166,13 +167,15 @@
                         data-umami-event="Project: Link" data-umami-event-project="C Compiler"
                         data-umami-event-type="Demo">Demo App ↗</a>
                     <a href="https://redcowbois.github.io/compiler-demo/writeup.html" target="_blank"
-                        rel="noopener noreferrer" data-umami-event="Project: Link"
-                        data-umami-event-project="C Compiler" data-umami-event-type="Writeup">Project Writeup ↗</a>
+                        rel="noopener noreferrer" data-umami-event="Project: Link" data-umami-event-project="C Compiler"
+                        data-umami-event-type="Writeup">Project Writeup ↗</a>
                 </div>
                 <div class="project-tech">Java | MIPS Assembly | C </div>
                 <div class="project-date">Jan 2026 - May 2026</div>
+                <p class="project-summary">A C to MIPS assembly compiler built in Java 21 paired with a live web IDE
+                    that compiles programs in the browser via Google Cloud Run. Among other things, it supports structs,
+                    pointers, arrays, recursion and a small syscall-backed standard library.</p>
                 <ul>
-                    <li>Developed a compiler in Java that translated the C programming language into MIPS assembly</li>
                     <li>Refactored C grammar to LL(k) and developed a recursive-descent parser to generate abstract
                         syntax trees</li>
                     <li>Engineered multi-pass semantic analysis and enforced strong typing, nested scoping and struct
@@ -180,15 +183,16 @@
                     <li>Implemented a code generator using Chaitin's graph coloring to allocate registers, allowing
                         heuristic spilling to memory</li>
                     <li>Generated target-specific MIPS assembly handling function calling conventions, stack frame
-                        layout management, and jump offsets to allow full functionality</li>
+                        layout management and jump offsets</li>
                 </ul>
                 <details class="project-gallery" aria-label="C Compiler gallery">
                     <summary class="gallery-toggle" data-umami-event="Gallery: Open"
-                        data-umami-event-project="C Compiler"><span class="gallery-toggle-label">Gallery</span></summary>
+                        data-umami-event-project="C Compiler"><span class="gallery-toggle-label">Gallery</span>
+                    </summary>
                     <div class="gallery-body">
                         <div class="gallery-viewport">
                             <figure class="gallery-slide"
-                                data-caption="High-level five-stage compiler pipeline from MiniC source through lexing, LL(k) parsing, semantic analysis, virtual-register IR, and Chaitin graph coloring to MIPS32 assembly, plus the live Cloud Run demo deployment.">
+                                data-caption="High-level five-stage compiler pipeline from MiniC source through lexing, LL(k) parsing, semantic analysis, virtual-register IR and Chaitin graph coloring to MIPS32 assembly, plus the live Cloud Run demo deployment.">
                                 <img src="static/projects/c-compiler-architecture.webp"
                                     alt="Five-stage MiniC to MIPS32 compiler architecture and live web demo deployment diagram"
                                     loading="lazy">
@@ -200,7 +204,7 @@
                                     loading="lazy">
                             </figure>
                             <figure class="gallery-slide"
-                                data-caption="Built-in MiniC grammar reference detailing supported types, standard library helpers, and EBNF syntax.">
+                                data-caption="Built-in MiniC grammar reference detailing EBNF syntax.">
                                 <img src="static/projects/c-compiler-grammar.webp"
                                     alt="MiniC grammar reference drawer with built-in functions and EBNF rules"
                                     loading="lazy">
@@ -230,10 +234,12 @@
                 </div>
                 <div class="project-tech">TypeScript | C# | Unity API | Langium | Domain-Specific Language</div>
                 <div class="project-date">Nov 2025 - Apr 2026</div>
+                <p class="project-summary">A Langium-based domain-specific language and Unity runtime that lets game
+                    designers script hierarchical NPC behaviors without writing C#. The project is paired with a simple
+                    capture the
+                    flag demo game.</p>
                 <ul>
-                    <li>Designed a domain-specific language (DSL) for defining NPC behaviors in Unity, enabling game
-                        designers to script complex interactions without programming knowledge</li>
-                    <li>Implemented a model-to-text TypeScript-based parser and interpreter for the DSL, integrating it
+                    <li>Implemented a model-to-text TypeScript-based parser and generator for the DSL, integrating it
                         with Unity's C# API to control NPC actions and responses</li>
                     <li>Developed a real-time debugging tool within Unity to visualize NPC state transitions and
                         behavior execution</li>
@@ -241,7 +247,8 @@
                 </ul>
                 <details class="project-gallery" aria-label="NPC Behavior Language gallery">
                     <summary class="gallery-toggle" data-umami-event="Gallery: Open"
-                        data-umami-event-project="NPC Behavior Language"><span class="gallery-toggle-label">Gallery</span></summary>
+                        data-umami-event-project="NPC Behavior Language"><span
+                            class="gallery-toggle-label">Gallery</span></summary>
                     <div class="gallery-body">
                         <div class="gallery-viewport">
                             <figure class="gallery-slide"
@@ -251,12 +258,12 @@
                                     loading="lazy">
                             </figure>
                             <figure class="gallery-slide"
-                                data-caption="Example HtnScript DSL rule defining slots, cues, probability-weighted choose branches, and action sequences.">
+                                data-caption="Example HtnScript DSL rule defining slots, cues, probability-weighted choose branches and action sequences.">
                                 <img src="static/projects/npc-dsl-spec.webp"
                                     alt="OgreGuard HtnScript DSL code example from project slides" loading="lazy">
                             </figure>
                             <figure class="gallery-slide"
-                                data-caption="Complete HtnScript Langium grammar covering roles, rules, control flow, conditions, cues, actions, targets, and terminals.">
+                                data-caption="Complete HtnScript Langium grammar covering roles, rules, control flow, conditions, cues, actions, targets and terminals.">
                                 <img src="static/projects/npc-grammar.webp"
                                     alt="Complete HtnScript Langium grammar specification" loading="lazy">
                             </figure>
@@ -294,9 +301,12 @@
                 </div>
                 <div class="project-tech">Python</div>
                 <div class="project-date">Nov 2025 - Dec 2025</div>
+                <p class="project-summary">A competitive Ataxx agent built in Python for COMP 424 that chooses moves
+                    within a strict 2-second limit. Deployed as an interactive web app where users can play against
+                    four different AI opponents.</p>
                 <ul>
                     <li>Engineered an adversarial game-playing AI for Ataxx using minimax search with alpha-beta pruning
-                        and iterative deepening under a strict 2-second decision limit</li>
+                        and iterative deepening</li>
                     <li>Implemented root-level heuristic move ordering, cutting depth-4 search latency by nearly 50% to
                         consistently reach search depths up to 7</li>
                     <li>Reduced search-tree branching factor by 33% by implementing move-folding logic that pruned
@@ -305,7 +315,8 @@
                 </ul>
                 <details class="project-gallery" aria-label="Game Playing AI gallery">
                     <summary class="gallery-toggle" data-umami-event="Gallery: Open"
-                        data-umami-event-project="Game Playing AI"><span class="gallery-toggle-label">Gallery</span></summary>
+                        data-umami-event-project="Game Playing AI"><span class="gallery-toggle-label">Gallery</span>
+                    </summary>
                     <div class="gallery-body">
                         <div class="gallery-viewport">
                             <figure class="gallery-slide"
@@ -348,14 +359,15 @@
                 </div>
                 <div class="project-tech">Python | Flask | MQTT | Computer Vision | Multithreading</div>
                 <div class="project-date">Nov 2025</div>
+                <p class="project-summary">A hackathon IoT dumbbell that pairs STM32L4 motion sensors and computer
+                    vision to track lifts, reps and form in real time. Streams telemetry over MQTT to a live web
+                    dashboard and triggers onboard audio cues.</p>
                 <ul>
-                    <li>Developed a smart dumbbell system that tracks and analyzes user exercise performance using
-                        computer vision and IoT technologies</li>
-                    <li>Implemented a Flask-based web application to visualize real-time exercise data and provide
-                        feedback</li>
-                    <li>Utilized MQTT protocol for efficient communication between the dumbbell's sensors and the web
+                    <li>Utilized MQTT protocol for efficient communication between the dumbbell's sensors and the Flask
+                        based web
                         application</li>
-                    <li>Designed a multithreaded architecture to handle concurrent data processing and user interactions
+                    <li>Engineered a multithreaded architecture to handle concurrent data processing and user
+                        interactions
                     </li>
                     <li>Designed a JS/HTML/CSS site that polls REST endpoints and uses a SQLite3 database to show live
                         stats</li>
@@ -364,11 +376,12 @@
                 </ul>
                 <details class="project-gallery" aria-label="Smart Dumbbell gallery">
                     <summary class="gallery-toggle" data-umami-event="Gallery: Open"
-                        data-umami-event-project="Smart Dumbbell"><span class="gallery-toggle-label">Gallery</span></summary>
+                        data-umami-event-project="Smart Dumbbell"><span class="gallery-toggle-label">Gallery</span>
+                    </summary>
                     <div class="gallery-body">
                         <div class="gallery-viewport">
                             <figure class="gallery-slide"
-                                data-caption="System architecture linking the STM32L4 sensor and speaker nodes, MQTT broker, Flask + OpenCV server, SQLite3 store, and web dashboard.">
+                                data-caption="System architecture linking the STM32L4 sensor and speaker nodes, MQTT broker, Flask + OpenCV server, SQLite3 store and web dashboard.">
                                 <img src="static/projects/smartbell-architecture.webp"
                                     alt="SmartBell hardware-to-dashboard system architecture diagram" loading="lazy">
                             </figure>
@@ -397,10 +410,12 @@
                 <h3>Middleware Server for Distributed Backend</h3>
                 <div class="project-tech">Java | TCP Sockets | Distributed Systems</div>
                 <div class="project-date">Sep 2025 - Oct 2025</div>
+                <p class="project-summary">A distributed travel reservation backend in Java supporting concurrent
+                    stateless clients over TCP sockets. A central middleware server routes requests to
+                    dedicated Flight, Car and Room resource managers.</p>
                 <ul>
-                    <li>Engineered a distributed reservation system in Java with a middleware server to handle
-                        concurrent client requests and route them to replicated backend resource managers</li>
-                    <li>Developed a non-blocking communication protocol using TCP Sockets, enabling asynchronous message
+                    <li>Developed a multi-threaded communication protocol using TCP Sockets, enabling asynchronous
+                        message
                         passing between the middleware and multiple resource servers to ensure high throughput</li>
                     <li>Validated the system's correctness through testing in a simulated 10-machine distributed network
                     </li>
@@ -410,13 +425,14 @@
                 </ul>
                 <details class="project-gallery" aria-label="Middleware Server gallery">
                     <summary class="gallery-toggle" data-umami-event="Gallery: Open"
-                        data-umami-event-project="Middleware Server"><span class="gallery-toggle-label">Gallery</span></summary>
+                        data-umami-event-project="Middleware Server"><span class="gallery-toggle-label">Gallery</span>
+                    </summary>
                     <div class="gallery-body">
                         <div class="gallery-viewport">
                             <figure class="gallery-slide"
-                                data-caption="Multi-threaded TCP middleware architecture routing stateless client requests via separate thread pools and a ConcurrentHashMap to synchronized Flight, Car, and Room resource managers.">
+                                data-caption="Multi-threaded TCP middleware architecture routing stateless client requests via separate thread pools and a ConcurrentHashMap to synchronized Flight, Car and Room resource managers.">
                                 <img src="static/projects/distributed-middleware.webp"
-                                    alt="Distributed reservation system architecture showing stateless clients, multi-threaded TCP middleware router, and synchronized Flight, Car, and Room resource managers"
+                                    alt="Distributed reservation system architecture showing stateless clients, multi-threaded TCP middleware router and synchronized Flight, Car and Room resource managers"
                                     loading="lazy">
                             </figure>
                         </div>
@@ -442,16 +458,18 @@
                 </div>
                 <div class="project-tech">Python | LLM Integration | Django | OpenAI Whisper</div>
                 <div class="project-date">Nov 2024</div>
+                <p class="project-summary">A full-stack Django app built at CodeJam 2024 that turns lecture slides,
+                    notes and recordings into study materials locally.</p>
                 <ul>
-                    <li>Deployed a local Qwen 2.5 pipeline, integrating a large language model into a full-stack Django
-                        web app to generate various study tools such as summaries, flashcards, study podcasts and
-                        quizzes</li>
+                    <li>Deployed a Qwen 2.5 pipeline, integrating a large language model into a full-stack web app
+                        to generate various study tools</li>
                     <li>Integrated OpenAI Whisper, enabling real-time audio transcriptions for the model to process
                     </li>
                 </ul>
                 <details class="project-gallery" aria-label="AI Study Assistant gallery">
                     <summary class="gallery-toggle" data-umami-event="Gallery: Open"
-                        data-umami-event-project="AI Study Assistant"><span class="gallery-toggle-label">Gallery</span></summary>
+                        data-umami-event-project="AI Study Assistant"><span class="gallery-toggle-label">Gallery</span>
+                    </summary>
                     <div class="gallery-body">
                         <div class="gallery-viewport">
                             <figure class="gallery-slide"
@@ -460,12 +478,12 @@
                                     alt="Omni local AI study material pipeline diagram" loading="lazy">
                             </figure>
                             <figure class="gallery-slide"
-                                data-caption="Omni landing page and file upload interface supporting PDF slides, MP4 lecture recordings, and TXT notes.">
+                                data-caption="Omni landing page and file upload interface supporting PDF slides, MP4 lecture recordings and TXT notes.">
                                 <img src="static/projects/omni-upload.webp"
                                     alt="Omni AI Study Assistant landing and file upload page" loading="lazy">
                             </figure>
                             <figure class="gallery-slide"
-                                data-caption="File options view displaying the uploaded notes preview alongside actions to summarize, create a podcast, or generate quizzes and flashcards.">
+                                data-caption="File options view displaying the uploaded notes preview alongside actions to summarize, create a podcast or generate quizzes and flashcards.">
                                 <img src="static/projects/omni-demo.webp"
                                     alt="Omni study mode selection screen with uploaded file preview" loading="lazy">
                             </figure>
@@ -495,9 +513,11 @@
                 </div>
                 <div class="project-tech">C# | Unity | SQL</div>
                 <div class="project-date">Sep 2024 - Apr 2025</div>
+                <p class="project-summary">A 2D turn-based sci-fi strategy game built in Unity. Inspired by X-COM UFO
+                    Defense (1994).</p>
                 <ul>
                     <li>Developed modular Unity game architecture using the Model-View-Controller pattern to reduce
-                        coupling and improve scalability for a 2D turn-based game</li>
+                        coupling and improve scalability</li>
                     <li>Integrated a SQLite3 database, designed schemas and wrote efficient SQL queries to
                         load game state, entities and progression data at runtime</li>
                     <li>Authored design documents and UML diagrams to define system architecture before implementation
@@ -509,9 +529,9 @@
                 <h3>Operating System Shell</h3>
                 <div class="project-tech">C | Linux | Shell Scripting</div>
                 <div class="project-date">Sep 2023 - Dec 2023</div>
+                <p class="project-summary">A simulated Unix-style OS shell written in C.</p>
                 <ul>
-                    <li>Developed a simulated operating system shell in C that supports custom command execution</li>
-                    <li>Constructed a scheduler and implemented multiple scheduling policies for processes </li>
+                    <li>Constructed a scheduler and implemented multiple process scheduling policies</li>
                     <li>Simulated memory management through frame allocation and page replacement algorithms</li>
                     <li>Enabled concurrent multi-threaded execution of tasks using pthreads </li>
                 </ul>
@@ -591,7 +611,7 @@
                 <div class="leadership-org">McGill Naginata Club</div>
                 <div class="leadership-date">Apr 2025 - Present</div>
                 <ul>
-                    <li>Managed the club's semester budget, tracking revenue, expenses, and cash flow across all club
+                    <li>Managed the club's semester budget, tracking revenue, expenses and cash flow across all club
                         events and operations</li>
                     <li>Prepared funding applications and financial proposals while also organizing fundraising events
                         to raise over $5000 for the club</li>
