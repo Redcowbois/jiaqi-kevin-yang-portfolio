@@ -266,7 +266,11 @@
         if (prevBtn) prevBtn.addEventListener('click', function () { goTo(currentIndex - 1); });
         if (nextBtn) nextBtn.addEventListener('click', function () { goTo(currentIndex + 1); });
 
+        const toggleLabelEl = gallery.querySelector('.gallery-toggle-label');
         gallery.addEventListener('toggle', function () {
+            if (toggleLabelEl) {
+                toggleLabelEl.textContent = gallery.open ? 'Hide gallery' : 'Gallery';
+            }
             if (gallery.open) {
                 syncCaption(currentIndex);
             }
