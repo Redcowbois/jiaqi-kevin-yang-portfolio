@@ -9,7 +9,7 @@ html {
 }
 
 :root {
-    --bg-color: #fcfcfc;
+    --bg-color: #fafaf9;
     --text-color: #3a3a3a;
     --accent-color: #005bb5;
     --secondary-text: #666666;
@@ -22,6 +22,8 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--bg-color);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     max-width: 880px;
     margin: 0 auto;
     padding: 3rem 2rem 2rem;
@@ -162,6 +164,8 @@ a {
 
 a:hover {
     text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
 }
 
 section {
@@ -169,7 +173,8 @@ section {
 }
 
 section > p {
-    max-width: 82ch;
+    max-width: 80ch;
+    text-wrap: pretty;
 }
 
 .project {
@@ -188,13 +193,15 @@ section > p {
     font-size: 0.85rem;
     color: var(--secondary-text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
 }
 
 .project-summary {
     margin: 0.75rem 0 0 0;
     font-size: 1rem;
     line-height: 1.6;
-    max-width: 82ch;
+    max-width: 80ch;
+    text-wrap: pretty;
 }
 
 .project ul {
@@ -206,7 +213,8 @@ section > p {
     margin-bottom: 0.55rem;
     font-size: 1rem;
     line-height: 1.6;
-    max-width: 82ch;
+    max-width: 80ch;
+    text-wrap: pretty;
 }
 
 /* Project Gallery */
@@ -442,6 +450,8 @@ section > p {
 
 .project-links a:hover {
     text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
 }
 
 footer {
@@ -492,6 +502,7 @@ footer {
     font-size: 0.85rem;
     color: var(--secondary-text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
 }
 
 .edu-details {
@@ -558,6 +569,7 @@ footer {
     font-size: 0.85rem;
     color: var(--secondary-text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
 }
 
 .experience-item ul,
@@ -575,13 +587,77 @@ main li::marker {
     margin-bottom: 0.55rem;
     font-size: 1rem;
     line-height: 1.6;
-    max-width: 82ch;
+    max-width: 80ch;
+    text-wrap: pretty;
 }
 
 /* Scroll anchor offset */
 section,
 .project {
     scroll-margin-top: 1.5rem;
+}
+
+/* Right-aligned dates on tablet/desktop */
+@media (min-width: 641px) {
+    .project,
+    .experience-item,
+    .leadership-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+        align-items: baseline;
+    }
+
+    .project > *,
+    .experience-item > *,
+    .leadership-item > * {
+        grid-column: 1 / -1;
+    }
+
+    .project > h3,
+    .experience-item > h3,
+    .leadership-item > h3 {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .project > .project-date,
+    .experience-item > .experience-date,
+    .leadership-item > .leadership-date {
+        grid-row: 1;
+        grid-column: 2;
+        text-align: right;
+        white-space: nowrap;
+        justify-self: end;
+    }
+
+    .edu-header {
+        display: block;
+    }
+
+    .edu-title {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+        align-items: baseline;
+    }
+
+    .edu-title > h3 {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .edu-title > .edu-date {
+        grid-row: 1;
+        grid-column: 2;
+        text-align: right;
+        white-space: nowrap;
+        justify-self: end;
+    }
+
+    .edu-title > .edu-degree {
+        grid-column: 1 / -1;
+    }
 }
 
 /* Desktop Left Sidebar TOC */
@@ -648,7 +724,7 @@ section,
     .sidebar-toc .toc-about-link {
         font-size: 0.88rem;
         font-weight: 600;
-        color: var(--secondary-text);
+        color: #4a5562;
         padding: 0.15rem 0;
     }
 
