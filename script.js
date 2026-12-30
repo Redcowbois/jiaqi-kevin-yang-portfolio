@@ -210,6 +210,18 @@
     let lightboxImg = null;
     let lightboxCaption = null;
 
+    let activeLightboxState = null;
+
+    function updateLightboxSlide(state) {
+        if (!state || !lightboxImg || !lightboxCaption) return;
+        const slide = state.slides[state.index];
+        const img = slide && slide.querySelector('img');
+        if (!img) return;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = slide.getAttribute('data-caption') || img.alt;
+    }
+
     function ensureLightbox() {
         if (lightbox) return lightbox;
         lightbox = document.createElement('dialog');
@@ -232,6 +244,21 @@
         lightbox.addEventListener('click', function (e) {
             if (e.target === lightbox) lightbox.close();
         });
+        lightbox.addEventListener('keydown', function (e) {
+            if (!activeLightboxState || activeLightboxState.slides.length < 2) return;
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                activeLightboxState.goTo(activeLightboxState.index - 1);
+                updateLightboxSlide(activeLightboxState);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                activeLightboxState.goTo(activeLightboxState.index + 1);
+                updateLightboxSlide(activeLightboxState);
+            }
+        });
+        lightbox.addEventListener('close', function () {
+            activeLightboxState = null;
+        });
         return lightbox;
     }
 
@@ -251,6 +278,9 @@
             const slide = slides[currentIndex];
             const caption = slide.getAttribute('data-caption') || '';
             if (captionEl) captionEl.textContent = caption;
+            if (activeLightboxState && activeLightboxState.gallery === gallery) {
+                activeLightboxState.index = currentIndex;
+            }
         }
 
         function goTo(idx) {
@@ -265,6 +295,17 @@
 
         if (prevBtn) prevBtn.addEventListener('click', function () { goTo(currentIndex - 1); });
         if (nextBtn) nextBtn.addEventListener('click', function () { goTo(currentIndex + 1); });
+
+        gallery.addEventListener('keydown', function (e) {
+            if (!gallery.open || slides.length < 2) return;
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goTo(currentIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goTo(currentIndex + 1);
+            }
+        });
 
         const toggleLabelEl = gallery.querySelector('.gallery-toggle-label');
         gallery.addEventListener('toggle', function () {
@@ -285,16 +326,28 @@
             }, 60);
         }, { passive: true });
 
-        slides.forEach(function (slide) {
+        function openSlideLightbox(idx) {
+            const dlg = ensureLightbox();
+            activeLightboxState = { gallery: gallery, slides: slides, index: idx, goTo: goTo };
+            updateLightboxSlide(activeLightboxState);
+            dlg.showModal();
+            const img = slides[idx].querySelector('img');
+            trackEvent('Gallery: Zoom', { project: projectId, src: img ? img.getAttribute('src') : '' });
+        }
+
+        slides.forEach(function (slide, idx) {
             const img = slide.querySelector('img');
             if (!img) return;
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
             img.addEventListener('click', function () {
-                const dlg = ensureLightbox();
-                lightboxImg.src = img.currentSrc || img.src;
-                lightboxImg.alt = img.alt;
-                lightboxCaption.textContent = slide.getAttribute('data-caption') || img.alt;
-                dlg.showModal();
-                trackEvent('Gallery: Zoom', { project: projectId, src: img.getAttribute('src') });
+                openSlideLightbox(idx);
+            });
+            img.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openSlideLightbox(idx);
+                }
             });
         });
 
