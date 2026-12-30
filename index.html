@@ -8,11 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=7">
     <title>Jiaqi Kevin Yang - Portfolio</title>
     <meta name="description"
         content="Portfolio of Jiaqi Kevin Yang, MSc Computer Science student at McGill University and software engineer focused on backend systems, compilers, and AI.">
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jiaqi-kevin-yang.dev/">
     <meta property="og:title" content="Jiaqi Kevin Yang - Portfolio">
@@ -25,7 +25,7 @@
 
     <script defer src="https://inf.jiaqi-kevin-yang.dev/app.js" data-website-id="5df426c7-1108-4dc8-b166-95f231de6f7d"
         data-domains="jiaqi-kevin-yang.dev,www.jiaqi-kevin-yang.dev"></script>
-    <script defer src="script.js?v=2"></script>
+    <script defer src="script.js?v=6"></script>
 </head>
 
 <body>
@@ -170,7 +170,10 @@
                 <div class="project-links">
                     <a href="https://redcowbois.github.io/compiler-demo/" target="_blank" rel="noopener noreferrer"
                         data-umami-event="Project: Link" data-umami-event-project="Compiler Demo"
-                        data-umami-event-type="Code">Demo App ↗</a>
+                        data-umami-event-type="Demo">Demo App ↗</a>
+                    <a href="https://redcowbois.github.io/compiler-demo/writeup.html" target="_blank"
+                        rel="noopener noreferrer" data-umami-event="Project: Writeup"
+                        data-umami-event-project="Compiler Demo" data-umami-event-type="Writeup">Project Writeup ↗</a>
                 </div>
                 <div class="project-tech">Java | MIPS Assembly | C </div>
                 <div class="project-date">Jan 2026 - May 2026</div>
@@ -186,6 +189,43 @@
                     <li>Generated target-specific MIPS assembly handling function calling conventions, stack frame
                         layout management, and jump offsets to allow full functionality</li>
                 </ul>
+                <details class="project-gallery" aria-label="C Compiler gallery">
+                    <summary class="gallery-toggle" data-umami-event="Gallery: Open"
+                        data-umami-event-project="C Compiler">Gallery</summary>
+                    <div class="gallery-body">
+                        <div class="gallery-viewport">
+                            <figure class="gallery-slide"
+                                data-caption="High-level five-stage compiler pipeline from MiniC source through lexing, LL(k) parsing, semantic analysis, virtual-register IR, and Chaitin graph coloring to MIPS32 assembly, plus the live Cloud Run demo deployment.">
+                                <img src="static/projects/c-compiler-architecture.webp"
+                                    alt="Five-stage MiniC to MIPS32 compiler architecture and live web demo deployment diagram"
+                                    loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Live MiniC Fibonacci program compiled to 151 lines of MIPS32 assembly using graph-coloring register allocation (618 ms).">
+                                <img src="static/projects/c-compiler-ide.webp"
+                                    alt="MiniC to MIPS32 compiler web demo showing Fibonacci source code and generated MIPS32 assembly"
+                                    loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Built-in MiniC grammar reference detailing supported types, standard library helpers, and EBNF syntax.">
+                                <img src="static/projects/c-compiler-grammar.webp"
+                                    alt="MiniC grammar reference drawer with built-in functions and EBNF rules"
+                                    loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="gallery-bar">
+                            <div class="gallery-caption-wrap">
+                                <p class="gallery-caption"></p>
+                            </div>
+                            <div class="gallery-controls">
+                                <button type="button" class="gallery-btn gallery-prev"
+                                    aria-label="Previous slide">&#8249;</button>
+                                <button type="button" class="gallery-btn gallery-next"
+                                    aria-label="Next slide">&#8250;</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="project" id="npc-behavior-language">
@@ -207,6 +247,41 @@
                         behavior execution</li>
                     <li>Implemented semantic analysis rules to statically validate correctness at compile time</li>
                 </ul>
+                <details class="project-gallery" aria-label="NPC Behavior Language gallery">
+                    <summary class="gallery-toggle" data-umami-event="Gallery: Open"
+                        data-umami-event-project="NPC Behavior Language">Gallery</summary>
+                    <div class="gallery-body">
+                        <div class="gallery-viewport">
+                            <figure class="gallery-slide"
+                                data-caption="Four-stage HtnScript workflow from authoring .htns roles in VS Code through Langium validation and C# generation to live Unity debugging.">
+                                <img src="static/projects/npc-workflow.webp"
+                                    alt="Four-stage workflow diagram showing how HtnScript DSL files compile into Unity C# NPC agents"
+                                    loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Example HtnScript DSL rule defining slots, cues, probability-weighted choose branches, and action sequences.">
+                                <img src="static/projects/npc-dsl-spec.webp"
+                                    alt="OgreGuard HtnScript DSL code example from project slides" loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Complete HtnScript Langium grammar covering roles, rules, control flow, conditions, cues, actions, targets, and terminals.">
+                                <img src="static/projects/npc-grammar.webp"
+                                    alt="Complete HtnScript Langium grammar specification" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="gallery-bar">
+                            <div class="gallery-caption-wrap">
+                                <p class="gallery-caption"></p>
+                            </div>
+                            <div class="gallery-controls">
+                                <button type="button" class="gallery-btn gallery-prev"
+                                    aria-label="Previous slide">&#8249;</button>
+                                <button type="button" class="gallery-btn gallery-next"
+                                    aria-label="Next slide">&#8250;</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="project" id="game-playing-ai">
@@ -236,6 +311,36 @@
                         redundant, overlapping single-tile transitions</li>
                     <li>Deployed a demo web app built with FastApi on Google Cloud Run</li>
                 </ul>
+                <details class="project-gallery" aria-label="Game Playing AI gallery">
+                    <summary class="gallery-toggle" data-umami-event="Gallery: Open"
+                        data-umami-event-project="Game Playing AI">Gallery</summary>
+                    <div class="gallery-body">
+                        <div class="gallery-viewport">
+                            <figure class="gallery-slide"
+                                data-caption="Live Ataxx web demo configured against the iterative-deepening Alpha-Beta agent on the Big X board.">
+                                <img src="static/projects/ataxx-demo.webp"
+                                    alt="Live Ataxx web demo showing board and Alpha-Beta Bot opponent selection"
+                                    loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Move-folding diagrams showing how equivalent 1-tile and redundant 2-tile moves are collapsed.">
+                                <img src="static/projects/ataxx-folding.webp"
+                                    alt="Move folding diagrams from the Ataxx project report" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="gallery-bar">
+                            <div class="gallery-caption-wrap">
+                                <p class="gallery-caption"></p>
+                            </div>
+                            <div class="gallery-controls">
+                                <button type="button" class="gallery-btn gallery-prev"
+                                    aria-label="Previous slide">&#8249;</button>
+                                <button type="button" class="gallery-btn gallery-next"
+                                    aria-label="Next slide">&#8250;</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="project" id="smart-dumbbell">
@@ -265,6 +370,35 @@
                     <li>Served as a technical lead for backend and systems integration, coordinating hardware and
                         software teams</li>
                 </ul>
+                <details class="project-gallery" aria-label="Smart Dumbbell gallery">
+                    <summary class="gallery-toggle" data-umami-event="Gallery: Open"
+                        data-umami-event-project="Smart Dumbbell">Gallery</summary>
+                    <div class="gallery-body">
+                        <div class="gallery-viewport">
+                            <figure class="gallery-slide"
+                                data-caption="System architecture linking the STM32L4 sensor and speaker nodes, MQTT broker, Flask + OpenCV server, SQLite3 store, and web dashboard.">
+                                <img src="static/projects/smartbell-architecture.webp"
+                                    alt="SmartBell hardware-to-dashboard system architecture diagram" loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Offline preview of the Flask dashboard template from the repository.">
+                                <img src="static/projects/smartbell-dashboard.webp"
+                                    alt="SmartBell Flask workout tracker dashboard UI preview" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="gallery-bar">
+                            <div class="gallery-caption-wrap">
+                                <p class="gallery-caption"></p>
+                            </div>
+                            <div class="gallery-controls">
+                                <button type="button" class="gallery-btn gallery-prev"
+                                    aria-label="Previous slide">&#8249;</button>
+                                <button type="button" class="gallery-btn gallery-next"
+                                    aria-label="Next slide">&#8250;</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="project" id="distributed-middleware" data-toc-label="Middleware Server">
@@ -282,6 +416,25 @@
                         data races
                     </li>
                 </ul>
+                <details class="project-gallery" aria-label="Middleware Server gallery">
+                    <summary class="gallery-toggle" data-umami-event="Gallery: Open"
+                        data-umami-event-project="Middleware Server">Gallery</summary>
+                    <div class="gallery-body">
+                        <div class="gallery-viewport">
+                            <figure class="gallery-slide"
+                                data-caption="Multi-threaded TCP middleware architecture routing stateless client requests via separate thread pools and a ConcurrentHashMap to synchronized Flight, Car, and Room resource managers.">
+                                <img src="static/projects/distributed-middleware.webp"
+                                    alt="Distributed reservation system architecture showing stateless clients, multi-threaded TCP middleware router, and synchronized Flight, Car, and Room resource managers"
+                                    loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="gallery-bar">
+                            <div class="gallery-caption-wrap">
+                                <p class="gallery-caption"></p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="project" id="ai-study-assistant">
@@ -304,6 +457,40 @@
                     <li>Integrated OpenAI Whisper, enabling real-time audio transcriptions for the model to process
                     </li>
                 </ul>
+                <details class="project-gallery" aria-label="AI Study Assistant gallery">
+                    <summary class="gallery-toggle" data-umami-event="Gallery: Open"
+                        data-umami-event-project="AI Study Assistant">Gallery</summary>
+                    <div class="gallery-body">
+                        <div class="gallery-viewport">
+                            <figure class="gallery-slide"
+                                data-caption="Local AI processing pipeline from uploaded lecture files through OpenAI Whisper and Qwen 2.5 to four study modes.">
+                                <img src="static/projects/omni-pipeline.webp"
+                                    alt="Omni local AI study material pipeline diagram" loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="Omni landing page and file upload interface supporting PDF slides, MP4 lecture recordings, and TXT notes.">
+                                <img src="static/projects/omni-upload.webp"
+                                    alt="Omni AI Study Assistant landing and file upload page" loading="lazy">
+                            </figure>
+                            <figure class="gallery-slide"
+                                data-caption="File options view displaying the uploaded notes preview alongside actions to summarize, create a podcast, or generate quizzes and flashcards.">
+                                <img src="static/projects/omni-demo.webp"
+                                    alt="Omni study mode selection screen with uploaded file preview" loading="lazy">
+                            </figure>
+                        </div>
+                        <div class="gallery-bar">
+                            <div class="gallery-caption-wrap">
+                                <p class="gallery-caption"></p>
+                            </div>
+                            <div class="gallery-controls">
+                                <button type="button" class="gallery-btn gallery-prev"
+                                    aria-label="Previous slide">&#8249;</button>
+                                <button type="button" class="gallery-btn gallery-next"
+                                    aria-label="Next slide">&#8250;</button>
+                            </div>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <div class="project" id="starlit-overwatch">
@@ -338,20 +525,6 @@
                 </ul>
             </div>
 
-            <!-- <div class="project">
-                <h3>Placeholder</h3>
-                <div class="slideshow-wrapper">
-                    <div class="slideshow">
-                        <img src="images/astro-1.webp" alt="Night Sky Star Trails" loading="lazy">
-                        <img src="images/astro-2.webp" alt="Leading Lines Composition" loading="lazy">
-                        <img src="images/astro-3.webp" alt="Scale Composition against Mountains" loading="lazy">
-                    </div>
-                    <div class="slideshow-controls">
-                        <button onclick="moveSlide(this, -1)">&#10094;</button>
-                        <button onclick="moveSlide(this, 1)">&#10095;</button>
-                    </div>
-                </div>
-            </div> -->
         </section>
 
         <section id="education">
@@ -479,14 +652,6 @@
         data-umami-event="Click: Back to Top">&#8593;
         Top</button>
 
-    <script>
-        function moveSlide(button, direction) {
-            const wrapper = button.parentElement.parentElement;
-            const slideshow = wrapper.querySelector('.slideshow');
-            const scrollAmount = slideshow.clientWidth;
-            slideshow.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
-        }
-    </script>
 </body>
 
 </html>

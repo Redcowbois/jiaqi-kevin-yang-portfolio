@@ -201,4 +201,99 @@
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate, { passive: true });
     updateOnScroll();
+
+    // Project Galleries (caption bar + prev/next + keyboard + lightbox)
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const galleries = Array.from(document.querySelectorAll('.project-gallery'));
+
+    let lightbox = null;
+    let lightboxImg = null;
+    let lightboxCaption = null;
+
+    function ensureLightbox() {
+        if (lightbox) return lightbox;
+        lightbox = document.createElement('dialog');
+        lightbox.className = 'gallery-lightbox';
+        lightbox.setAttribute('aria-label', 'Image preview');
+        lightbox.innerHTML =
+            '<div class="gallery-lightbox-inner">' +
+                '<img alt="">' +
+                '<div class="gallery-lightbox-footer">' +
+                    '<p class="gallery-lightbox-caption"></p>' +
+                    '<button type="button" class="gallery-lightbox-close" aria-label="Close preview">Close</button>' +
+                '</div>' +
+            '</div>';
+        document.body.appendChild(lightbox);
+        lightboxImg = lightbox.querySelector('img');
+        lightboxCaption = lightbox.querySelector('.gallery-lightbox-caption');
+        lightbox.querySelector('.gallery-lightbox-close').addEventListener('click', function () {
+            lightbox.close();
+        });
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) lightbox.close();
+        });
+        return lightbox;
+    }
+
+    galleries.forEach(function (gallery) {
+        const viewport = gallery.querySelector('.gallery-viewport');
+        const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
+        const captionEl = gallery.querySelector('.gallery-caption');
+        const prevBtn = gallery.querySelector('.gallery-prev');
+        const nextBtn = gallery.querySelector('.gallery-next');
+        if (!viewport || slides.length === 0) return;
+
+        const projectId = (gallery.closest('.project') || {}).id || '';
+        let currentIndex = 0;
+
+        function syncCaption(idx) {
+            currentIndex = Math.max(0, Math.min(slides.length - 1, idx));
+            const slide = slides[currentIndex];
+            const caption = slide.getAttribute('data-caption') || '';
+            if (captionEl) captionEl.textContent = caption;
+        }
+
+        function goTo(idx) {
+            const target = ((idx % slides.length) + slides.length) % slides.length;
+            viewport.scrollTo({
+                left: target * viewport.clientWidth,
+                behavior: reduceMotion ? 'auto' : 'smooth'
+            });
+            syncCaption(target);
+            trackEvent('Gallery: Navigate', { project: projectId, slide: target + 1 });
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { goTo(currentIndex - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goTo(currentIndex + 1); });
+
+        gallery.addEventListener('toggle', function () {
+            if (gallery.open) {
+                syncCaption(currentIndex);
+            }
+        });
+
+        let scrollTimer = null;
+        viewport.addEventListener('scroll', function () {
+            if (scrollTimer) clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(function () {
+                const w = viewport.clientWidth;
+                if (w > 0) syncCaption(Math.round(viewport.scrollLeft / w));
+            }, 60);
+        }, { passive: true });
+
+        slides.forEach(function (slide) {
+            const img = slide.querySelector('img');
+            if (!img) return;
+            img.addEventListener('click', function () {
+                const dlg = ensureLightbox();
+                lightboxImg.src = img.currentSrc || img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = slide.getAttribute('data-caption') || img.alt;
+                dlg.showModal();
+                trackEvent('Gallery: Zoom', { project: projectId, src: img.getAttribute('src') });
+            });
+        });
+
+        syncCaption(0);
+    });
 })();
