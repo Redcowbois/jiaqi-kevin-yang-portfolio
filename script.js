@@ -102,6 +102,7 @@
         })
         .filter(Boolean);
 
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const backToTopBtn = document.getElementById('back-to-top');
 
     if (sidebarToc) {
@@ -135,7 +136,7 @@
 
     if (backToTopBtn) {
         backToTopBtn.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
         });
     }
 
@@ -203,12 +204,13 @@
     updateOnScroll();
 
     // Project Galleries (caption bar + prev/next + keyboard + lightbox)
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const galleries = Array.from(document.querySelectorAll('.project-gallery'));
 
     let lightbox = null;
     let lightboxImg = null;
     let lightboxCaption = null;
+    let lightboxControls = null;
+    let lightboxCounter = null;
 
     let activeLightboxState = null;
 
@@ -220,6 +222,13 @@
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt;
         lightboxCaption.textContent = slide.getAttribute('data-caption') || img.alt;
+        const multiSlide = state.slides.length > 1;
+        if (lightboxControls) {
+            lightboxControls.hidden = !multiSlide;
+        }
+        if (lightboxCounter && multiSlide) {
+            lightboxCounter.textContent = (state.index + 1) + ' / ' + state.slides.length;
+        }
     }
 
     function ensureLightbox() {
@@ -232,12 +241,31 @@
                 '<img alt="">' +
                 '<div class="gallery-lightbox-footer">' +
                     '<p class="gallery-lightbox-caption"></p>' +
-                    '<button type="button" class="gallery-lightbox-close" aria-label="Close preview">Close</button>' +
+                    '<div class="gallery-lightbox-actions">' +
+                        '<div class="gallery-controls gallery-lightbox-controls">' +
+                            '<button type="button" class="gallery-btn gallery-lightbox-prev" aria-label="Previous slide">&#8249;</button>' +
+                            '<span class="gallery-lightbox-counter" aria-live="polite"></span>' +
+                            '<button type="button" class="gallery-btn gallery-lightbox-next" aria-label="Next slide">&#8250;</button>' +
+                        '</div>' +
+                        '<button type="button" class="gallery-lightbox-close" aria-label="Close preview">Close</button>' +
+                    '</div>' +
                 '</div>' +
             '</div>';
         document.body.appendChild(lightbox);
         lightboxImg = lightbox.querySelector('img');
         lightboxCaption = lightbox.querySelector('.gallery-lightbox-caption');
+        lightboxControls = lightbox.querySelector('.gallery-lightbox-controls');
+        lightboxCounter = lightbox.querySelector('.gallery-lightbox-counter');
+        lightbox.querySelector('.gallery-lightbox-prev').addEventListener('click', function () {
+            if (!activeLightboxState || activeLightboxState.slides.length < 2) return;
+            activeLightboxState.goTo(activeLightboxState.index - 1);
+            updateLightboxSlide(activeLightboxState);
+        });
+        lightbox.querySelector('.gallery-lightbox-next').addEventListener('click', function () {
+            if (!activeLightboxState || activeLightboxState.slides.length < 2) return;
+            activeLightboxState.goTo(activeLightboxState.index + 1);
+            updateLightboxSlide(activeLightboxState);
+        });
         lightbox.querySelector('.gallery-lightbox-close').addEventListener('click', function () {
             lightbox.close();
         });
@@ -272,6 +300,8 @@
 
         const projectId = (gallery.closest('.project') || {}).id || '';
         let currentIndex = 0;
+        let programmaticTargetLeft = null;
+        let programmaticTimer = null;
 
         function syncCaption(idx) {
             currentIndex = Math.max(0, Math.min(slides.length - 1, idx));
@@ -285,8 +315,16 @@
 
         function goTo(idx) {
             const target = ((idx % slides.length) + slides.length) % slides.length;
+            const targetLeft = target * viewport.clientWidth;
+            if (programmaticTimer) clearTimeout(programmaticTimer);
+            programmaticTargetLeft = reduceMotion ? null : targetLeft;
+            if (!reduceMotion) {
+                programmaticTimer = setTimeout(function () {
+                    programmaticTargetLeft = null;
+                }, 600);
+            }
             viewport.scrollTo({
-                left: target * viewport.clientWidth,
+                left: targetLeft,
                 behavior: reduceMotion ? 'auto' : 'smooth'
             });
             syncCaption(target);
@@ -323,6 +361,13 @@
 
         let scrollTimer = null;
         viewport.addEventListener('scroll', function () {
+            if (programmaticTargetLeft !== null) {
+                if (Math.abs(viewport.scrollLeft - programmaticTargetLeft) <= 2) {
+                    programmaticTargetLeft = null;
+                    if (programmaticTimer) clearTimeout(programmaticTimer);
+                }
+                return;
+            }
             if (scrollTimer) clearTimeout(scrollTimer);
             scrollTimer = setTimeout(function () {
                 const w = viewport.clientWidth;
