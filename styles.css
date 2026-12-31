@@ -24,7 +24,7 @@ body {
     background-color: var(--bg-color);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    max-width: 880px;
+    max-width: 55rem;
     margin: 0 auto;
     padding: 3rem 2rem 2rem;
 }
@@ -219,7 +219,7 @@ section>p {
 /* Project Gallery */
 .project-gallery {
     margin-top: 1.05rem;
-    max-width: 680px;
+    max-width: 42.5rem;
     background: transparent;
     border: none;
     padding: 0;
@@ -338,8 +338,8 @@ section>p {
 }
 
 .gallery-btn {
-    width: 28px;
-    height: 28px;
+    width: 1.75rem;
+    height: 1.75rem;
     padding: 0;
     border: 1px solid #dcdcdc;
     background-color: transparent;
@@ -697,8 +697,12 @@ section,
 }
 
 @media (min-width: 1180px) {
+    html {
+        font-size: 115%;
+    }
+
     body {
-        margin-left: max(316px, calc(50% - 472px));
+        margin-left: max(19.75rem, calc(50% - 29.5rem));
         margin-right: auto;
     }
 
@@ -708,7 +712,7 @@ section,
         top: 0;
         left: 0;
         bottom: 0;
-        width: 300px;
+        width: 18.75rem;
         box-sizing: border-box;
         background-color: #d6dfe7;
         padding: 2.35rem 2rem 2rem 3.25rem;
@@ -802,8 +806,8 @@ section,
     }
 
     .sidebar-toc .toc-socials a {
-        width: 26px;
-        height: 26px;
+        width: 1.625rem;
+        height: 1.625rem;
         border-radius: 50%;
         background-color: #555;
         color: #d6dfe7;
@@ -820,8 +824,8 @@ section,
     }
 
     .sidebar-toc .toc-socials svg {
-        width: 14px;
-        height: 14px;
+        width: 0.875rem;
+        height: 0.875rem;
         fill: currentColor;
     }
 
@@ -836,8 +840,8 @@ section,
     }
 
     .sidebar-toc .toc-socials a.social-github svg {
-        width: 26px;
-        height: 26px;
+        width: 1.625rem;
+        height: 1.625rem;
     }
 }
 
@@ -936,9 +940,9 @@ section,
     z-index: 50;
 }
 
-@media (min-width: 1510px) {
+@media (min-width: 1740px) {
     .back-to-top {
-        left: calc(50% + 477px);
+        left: calc(50% + 29.8125rem);
         right: auto;
         bottom: 2rem;
     }
