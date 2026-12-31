@@ -308,9 +308,13 @@
         });
 
         const toggleLabelEl = gallery.querySelector('.gallery-toggle-label');
+        const closedLabel = 'Gallery (' + slides.length + ')';
+        if (toggleLabelEl) {
+            toggleLabelEl.textContent = gallery.open ? 'Hide gallery' : closedLabel;
+        }
         gallery.addEventListener('toggle', function () {
             if (toggleLabelEl) {
-                toggleLabelEl.textContent = gallery.open ? 'Hide gallery' : 'Gallery';
+                toggleLabelEl.textContent = gallery.open ? 'Hide gallery' : closedLabel;
             }
             if (gallery.open) {
                 syncCaption(currentIndex);

@@ -77,7 +77,7 @@ h1 {
 }
 
 h2 {
-    font-size: 1.65rem;
+    font-size: 1.85rem;
     font-weight: 700;
     color: #111;
     display: flex;
@@ -89,7 +89,7 @@ h2 {
 h2::before {
     content: "//";
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 1.3rem;
+    font-size: 1.45rem;
     font-weight: 600;
 }
 
@@ -172,7 +172,7 @@ section {
     margin-bottom: 6.5rem;
 }
 
-section > p {
+section>p {
     max-width: 80ch;
     text-wrap: pretty;
 }
@@ -219,7 +219,7 @@ section > p {
 
 /* Project Gallery */
 .project-gallery {
-    margin-top: 0.9rem;
+    margin-top: 1.05rem;
     max-width: 680px;
     background: transparent;
     border: none;
@@ -232,14 +232,15 @@ section > p {
     gap: 0.35rem;
     width: fit-content;
     margin: 0;
-    padding: 0;
+    padding: 0.15rem 0 0.15rem 0.6rem;
+    border: none;
+    border-left: 2px solid #d4d4d4;
     list-style: none;
     cursor: pointer;
-    border: none;
     background: none;
     color: var(--accent-color);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.4;
     user-select: none;
@@ -260,8 +261,16 @@ section > p {
     content: "−";
 }
 
+.gallery-toggle:hover,
+.project-gallery[open] .gallery-toggle {
+    color: var(--accent-color);
+    border-left-color: #999;
+}
+
 .gallery-toggle:hover .gallery-toggle-label {
     text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
 }
 
 .gallery-toggle:focus-visible {
@@ -333,9 +342,9 @@ section > p {
     width: 28px;
     height: 28px;
     padding: 0;
-    border: 1px solid var(--border-color);
-    background-color: #fff;
-    color: #2b2b2b;
+    border: 1px solid #dcdcdc;
+    background-color: transparent;
+    color: #3a3a3a;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 1rem;
     line-height: 1;
@@ -343,13 +352,12 @@ section > p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .gallery-btn:hover {
-    background-color: #f1f3f5;
-    border-color: #c8d2dc;
-    color: var(--accent-color);
+    background-color: #efefef;
+    border-color: #bdbdbd;
+    color: #111;
 }
 
 .gallery-btn:focus-visible {
@@ -599,6 +607,7 @@ section,
 
 /* Right-aligned dates on tablet/desktop */
 @media (min-width: 641px) {
+
     .project,
     .experience-item,
     .leadership-item {
@@ -608,22 +617,22 @@ section,
         align-items: baseline;
     }
 
-    .project > *,
-    .experience-item > *,
-    .leadership-item > * {
+    .project>*,
+    .experience-item>*,
+    .leadership-item>* {
         grid-column: 1 / -1;
     }
 
-    .project > h3,
-    .experience-item > h3,
-    .leadership-item > h3 {
+    .project>h3,
+    .experience-item>h3,
+    .leadership-item>h3 {
         grid-row: 1;
         grid-column: 1;
     }
 
-    .project > .project-date,
-    .experience-item > .experience-date,
-    .leadership-item > .leadership-date {
+    .project>.project-date,
+    .experience-item>.experience-date,
+    .leadership-item>.leadership-date {
         grid-row: 1;
         grid-column: 2;
         text-align: right;
@@ -642,12 +651,12 @@ section,
         align-items: baseline;
     }
 
-    .edu-title > h3 {
+    .edu-title>h3 {
         grid-row: 1;
         grid-column: 1;
     }
 
-    .edu-title > .edu-date {
+    .edu-title>.edu-date {
         grid-row: 1;
         grid-column: 2;
         text-align: right;
@@ -655,7 +664,7 @@ section,
         justify-self: end;
     }
 
-    .edu-title > .edu-degree {
+    .edu-title>.edu-degree {
         grid-column: 1 / -1;
     }
 }
@@ -717,7 +726,7 @@ section,
         text-decoration: none;
     }
 
-    .sidebar-toc .toc-list > li:first-child {
+    .sidebar-toc .toc-list>li:first-child {
         margin-bottom: 2rem;
     }
 
