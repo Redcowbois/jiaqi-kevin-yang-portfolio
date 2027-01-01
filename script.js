@@ -28,12 +28,13 @@
 
 (function () {
     function trackEvent(name, data) {
-        if (!window.umami) return;
+        if (!window.umami) return false;
         if (data) {
             window.umami.track(name, data);
         } else {
             window.umami.track(name);
         }
+        return true;
     }
 
     const sidebarToc = document.querySelector('.sidebar-toc');
@@ -140,8 +141,40 @@
         });
     }
 
-    const scrollMilestones = [50, 90];
+    const scrollMilestones = [25, 50, 75, 90, 100];
     const reachedMilestones = {};
+
+    const sectionMilestones = [
+        { id: 'about', label: 'About' },
+        { id: 'experience', label: 'Experiences' },
+        { id: 'projects', label: 'Projects' },
+        { id: 'education', label: 'Education' },
+        { id: 'leadership', label: 'Leadership' }
+    ]
+        .map(function (item) {
+            const el = document.getElementById(item.id);
+            return el ? { key: item.id, el: el, label: item.label } : null;
+        })
+        .filter(Boolean);
+
+    if (projectEls.length >= 2) {
+        const halfProjectEl = projectEls[Math.floor(projectEls.length / 2)];
+        const projectsIdx = sectionMilestones.findIndex(function (m) {
+            return m.key === 'projects';
+        });
+        const halfMilestone = {
+            key: 'projects-half',
+            el: halfProjectEl,
+            label: 'Projects (50%)'
+        };
+        if (projectsIdx !== -1) {
+            sectionMilestones.splice(projectsIdx + 1, 0, halfMilestone);
+        } else {
+            sectionMilestones.push(halfMilestone);
+        }
+    }
+
+    const reachedSections = {};
 
     let ticking = false;
 
@@ -152,22 +185,36 @@
             backToTopBtn.classList.toggle('visible', window.scrollY > 350);
         }
 
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollBottom = window.innerHeight + window.scrollY;
+        const docHeight = document.documentElement.scrollHeight;
+        const atBottom = scrollBottom >= docHeight - 10;
+
+        const scrollable = docHeight - window.innerHeight;
         if (scrollable > 0) {
-            const pct = Math.round((window.scrollY / scrollable) * 100);
+            const pct = atBottom ? 100 : Math.round((window.scrollY / scrollable) * 100);
             for (let m = 0; m < scrollMilestones.length; m++) {
                 const depth = scrollMilestones[m];
                 if (pct >= depth && !reachedMilestones[depth]) {
-                    reachedMilestones[depth] = true;
-                    trackEvent('Scroll Depth', { depth: depth + '%' });
+                    if (trackEvent('Scroll Depth', { depth: depth + '%' })) {
+                        reachedMilestones[depth] = true;
+                    }
+                }
+            }
+        }
+
+        const reachLine = window.innerHeight * 0.75;
+        for (let s = 0; s < sectionMilestones.length; s++) {
+            const milestone = sectionMilestones[s];
+            if (reachedSections[milestone.key]) continue;
+            if (atBottom || milestone.el.getBoundingClientRect().top <= reachLine) {
+                if (trackEvent('Section: Reached', { section: milestone.label })) {
+                    reachedSections[milestone.key] = true;
                 }
             }
         }
 
         if (targets.length === 0) return;
 
-        const scrollBottom = window.innerHeight + window.scrollY;
-        const docHeight = document.documentElement.scrollHeight;
         let activeId = targets[0].id;
 
         if (scrollBottom >= docHeight - 10) {
